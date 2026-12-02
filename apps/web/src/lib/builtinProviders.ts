@@ -4,6 +4,7 @@ import http from "@/lib/http";
 import type { CustomProvider } from "@/stores/settings";
 
 type BuiltinVendor = { id: string; name: string; description: string; updateTime: number; version?: string };
+const apiopenccVendor: BuiltinVendor = { id: "apiopencc", name: "APIOpenCC", description: "使用自己的 API Key 接入文本和图像模型", updateTime: 0, version: "1.0.0" };
 export type BuiltinLanguageProvider = CustomProvider & {
   readme?: string;
   rules?: Record<string, unknown>[];
@@ -32,19 +33,19 @@ export function useBuiltinProviders<T extends { id: string }>(kind: "language" |
   watch([enabled, listRefresh], async ([active], _previous, onCleanup) => {
     const controller = new AbortController();
     onCleanup(() => controller.abort());
-    vendors.value = [];
-    selectedProvider.value = "";
+    vendors.value = active ? [apiopenccVendor] : [];
+    selectedProvider.value = active ? apiopenccVendor.id : "";
     listError.value = "";
-    listLoading.value = active;
+    // 本地默认供应商无需等待远程目录，即使目录离线仍可配置。
+    listLoading.value = false;
     if (!active) return;
     try {
       const data = await http<BuiltinVendor[]>({ method: "GET", url: "/api/providers/builtin/list", params: { kind }, signal: controller.signal });
       if (controller.signal.aborted) return;
       if (!Array.isArray(data)) throw new Error("供应商列表格式不正确");
-      vendors.value = data;
-      selectedProvider.value = data[0]?.id ?? "";
+      vendors.value = [apiopenccVendor, ...data.filter(item => item.id.toLowerCase() !== "apiopencc")];
     } catch (error) {
-      if (!controller.signal.aborted) listError.value = error instanceof Error ? error.message : "获取供应商列表失败";
+      // 本地选项已可用，远程目录不可用不阻塞添加。
     } finally {
       if (!controller.signal.aborted) listLoading.value = false;
     }
@@ -74,12 +75,12 @@ export function useBuiltinProviders<T extends { id: string }>(kind: "language" |
 }
 
 export function useBuiltinUpgrades(kind: "language" | "media") {
-  const latestVersions = shallowRef(new Map<string, string>());
+  const latestVersions = shallowRef(new Map([[apiopenccVendor.id, apiopenccVendor.version!]]));
   const controller = new AbortController();
   onBeforeUnmount(() => controller.abort());
   // ACT: 升级只是附加提示，离线或列表读取失败时不提示也不打断供应商列表。
   http<BuiltinVendor[]>({ method: "GET", url: "/api/providers/builtin/list", params: { kind }, signal: controller.signal })
-    .then(data => { if (Array.isArray(data)) latestVersions.value = new Map(data.map(item => [item.id, item.version ?? ""])); })
+    .then(data => { if (Array.isArray(data)) latestVersions.value = new Map([...data.filter(item => item.id.toLowerCase() !== "apiopencc").map(item => [item.id, item.version ?? ""] as const), [apiopenccVendor.id, apiopenccVendor.version!]]); })
     .catch(() => {});
   return (provider: { id: string; version?: string }) => {
     const [current, latest] = [provider.version, latestVersions.value.get(provider.id)].map(value => parse(value ?? ""));

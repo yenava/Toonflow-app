@@ -8,6 +8,8 @@
   },
   "exports": {
     ".": "./index.ts",
-    "./types": "./types.d.ts"
+    "./types": "./types.d.ts",
+    "./apiopenccText": "./apiopenccText.ts",
+    "./apiopenccImage": "./apiopenccImage.ts"
   }
 }

@@ -1,7 +1,7 @@
 <template>
   <div class="providerList">
     <div class="itemList">
-      <toonflowProviderCard scope="text" :provider="customProviders.find(item => item.id.toLowerCase() === 'toonflow')" />
+      <apiopenccProviderCard scope="text" :installed="!!apiopenccProvider" :disabled="busy" @configure="openProvider(apiopenccProvider)" />
       <el-card v-for="item in visibleProviders" :key="item.id" class="providerItem" shadow="never">
         <div class="providerHeader">
           <div v-if="item.icon" class="providerMark" aria-hidden="true">
@@ -45,7 +45,7 @@ import { ElMessage } from "element-plus";
 import { customProviders, saveSettings, type CustomProvider } from "@/stores/settings";
 import { IconPlus, IconEdit, IconTrash, IconArrowUp } from "@tabler/icons-vue";
 import { getBuiltinSource, useBuiltinUpgrades, type BuiltinLanguageProvider } from "@/lib/builtinProviders";
-import toonflowProviderCard from "../../toonflowProviderCard.vue";
+import apiopenccProviderCard from "../../apiopenccProviderCard.vue";
 
 defineProps<{ visible?: boolean }>();
 const upgradeVersion = useBuiltinUpgrades("language");
@@ -55,6 +55,7 @@ const editingProvider = ref<CustomProvider>();
 const deletingId = ref("");
 const upgradingId = ref("");
 const busy = computed(() => !!deletingId.value || !!upgradingId.value);
+const apiopenccProvider = computed(() => customProviders.value.find(item => item.id === "apiopencc"));
 const visibleProviders = computed(() => customProviders.value.filter(item => item.id.toLowerCase() !== "toonflow"));
 
 function getProviderVersion(provider: CustomProvider) {

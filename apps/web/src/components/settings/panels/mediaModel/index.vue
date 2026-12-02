@@ -1,9 +1,7 @@
 <template>
   <div class="providerList">
     <div class="itemList">
-      <toonflowProviderCard scope="media" :provider="providers.find(item => item.id === 'toonflow')">
-        <template #actions><providerCostSettings providerId="toonflow" providerLabel="Toonflow" /></template>
-      </toonflowProviderCard>
+      <apiopenccProviderCard scope="media" :installed="!!apiopenccProvider" :disabled="busy || !!apiopenccProvider?.loadError" @configure="apiopenccProvider ? editProvider(apiopenccProvider) : openAdd()" />
       <el-card v-for="item in visibleProviders" :key="item.fileName" class="providerItem" shadow="never">
         <div class="providerHeader">
           <div v-if="item.icon" class="providerMark" aria-hidden="true">
@@ -57,7 +55,7 @@ import { saveSettings } from "@/stores/settings";
 import { invalidateNodeModels } from "@toonflow/nodes-scaffold/nodeAi";
 import { getBuiltinSource, useBuiltinUpgrades } from "@/lib/builtinProviders";
 import { withTerminalConfirm } from "@/lib/pluginInstallConfirmation";
-import toonflowProviderCard from "../../toonflowProviderCard.vue";
+import apiopenccProviderCard from "../../apiopenccProviderCard.vue";
 import providerCostSettings from "./providerCostSettings.vue";
 
 defineProps<{ visible?: boolean }>();
@@ -65,6 +63,7 @@ const upgradeVersion = useBuiltinUpgrades("media");
 const mediaProviderDialog = shallowRef<Component>();
 const editProviderDialog = shallowRef<Component>();
 const providers = ref<MediaProvider[]>([]);
+const apiopenccProvider = computed(() => providers.value.find(item => item.id === "apiopencc"));
 const visibleProviders = computed(() => providers.value.filter(item => item.id !== "toonflow"));
 const providerDialogVisible = ref(false);
 const editorVisible = ref(false);
