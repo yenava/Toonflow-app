@@ -56,12 +56,12 @@
               @search="canvasPanelRef?.openNodeSearch()" />
           </div>
         </el-card>
-        <el-tooltip v-if="!agentVisible" content="Toonflow Agent" :placement="activePanel === 'canvas' && canvasLayout.agent === 'topRight' ? 'bottom' : 'top'" :showArrow="false" :hideAfter="0">
+        <el-tooltip v-if="!agentVisible" content="OpenCC Agent" :placement="activePanel === 'canvas' && canvasLayout.agent === 'topRight' ? 'bottom' : 'top'" :showArrow="false" :hideAfter="0">
           <el-button
             class="agentButton"
             :class="{ standalone: activePanel !== 'canvas' }"
             :aria-expanded="agentVisible"
-            aria-label="Toonflow Agent"
+            aria-label="OpenCC Agent"
             aria-controls="agentPanel"
             @click="agentVisible = !agentVisible"></el-button>
         </el-tooltip>
@@ -83,7 +83,7 @@ import { ElMessage, ElMessageBox } from "element-plus";
 import settings from "@/components/settings/index.vue";
 import modelInstallDialog from "@/components/settings/panels/pluginMarket/modelInstallDialog.vue";
 import modelLoginGuide from "@/components/modelLoginGuide.vue";
-import { generalSettings, multiTenantEnabled, toonflowAccountToken } from "@/stores/settings";
+import { generalSettings, multiTenantEnabled } from "@/stores/settings";
 import { canvasLayouts } from "@/lib/canvasLayouts";
 import { useWorkspaceStore } from "@/stores/workspace";
 import { registerWorkspaceControl, waitForControlValue } from "@/lib/mcpControl";
@@ -126,7 +126,7 @@ const modelInstaller = ref<InstanceType<typeof modelInstallDialog>>();
 const workspaceDialogOpen = computed(() => settingsVisible.value || !!modelInstaller.value?.visible);
 provide("openSettingsPanel", (id: string) => settingsDialog.value?.openPanel(id));
 provide("openModelInstaller", (id: string) => modelInstaller.value?.open(id));
-provide("modelLoginGuide", computed(() => !multiTenantEnabled.value && !toonflowAccountToken.value ? modelLoginGuide : undefined));
+provide("modelLoginGuide", computed(() => !multiTenantEnabled.value ? modelLoginGuide : undefined));
 const canvasPanelRef = ref<InstanceType<typeof canvasPanel>>();
 watch(() => canvasPanelRef.value?.canvasListReady, ready => {
   workspaceStore.projectLoading = !ready;

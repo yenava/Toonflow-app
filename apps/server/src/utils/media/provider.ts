@@ -324,7 +324,7 @@ function parseProvider(source: string, accountLanguage = false) {
         : target.computed && target.property.type === "StringLiteral" ? target.property.value : "";
       return ["vendor", "textRequest", "imageRequest", "videoRequest", "ttsRequest"].includes(name);
     });
-    if (legacy) invalid("检测到旧版 Toonflow 供应商 TS，无法在 Toonflow 2.0 中使用。请在「添加自定义媒体供应商」中点击「一键复制提示词」，结合旧代码和接口资料重新生成新版代码后再导入。");
+    if (legacy) invalid("检测到旧版 Toonflow 供应商 TS，无法在 OpenCC 中使用。请在「添加自定义媒体供应商」中点击「一键复制提示词」，结合旧代码和接口资料重新生成新版代码后再导入。");
     invalid("供应商须通过 export default 导出对象");
   }
   const object = unwrap(exported.declaration as Expression);
@@ -393,7 +393,7 @@ export function validateTextProviderSource(source: string) {
   });
   if (!checked.success) invalid("文本供应商配置无效");
   return {
-    id: parsed.id, label: parsed.label, icon: parsed.icon, version: parsed.version, readme: parsed.readme,
+    id: parsed.id, label: parsed.id === "apiopencc" ? "OpenCC" : parsed.label, icon: parsed.icon, version: parsed.version, readme: parsed.readme,
     rules: parsed.rules, models: parsed.models, configuration: checked.data,
   };
 }
@@ -502,7 +502,7 @@ export function parseAccountProviderSources(sources: ProviderSources) {
   const parsed = parseProvider(sources.language, true);
   if (parsed.models.some(model => model.type !== "text")) invalid("账号文本配置只能包含文本模型");
   const checked = accountProviderSchema.safeParse({
-    id: parsed.id, label: parsed.label, version: parsed.version,
+    id: parsed.id, label: parsed.id === "apiopencc" ? "OpenCC" : parsed.label, version: parsed.version,
     apiUrl: parsed.value("apiUrl"), protocol: parsed.value("protocol"), apiKey: "",
     token: parsed.value("token"),
     models: parsed.models,

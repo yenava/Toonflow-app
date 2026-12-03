@@ -2,7 +2,7 @@
   <el-dialog
     v-model="visible"
     class="providerDialog"
-    :title="provider ? '编辑供应商' : '添加供应商'"
+    :title="official || provider?.id === 'apiopencc' ? '配置 OpenCC API Key' : provider ? '编辑供应商' : '添加供应商'"
     :width="provider ? 'min(760px, calc(100vw - 32px))' : 'min(960px, calc(100vw - 32px))'"
     alignCenter
     appendToBody
@@ -11,12 +11,12 @@
     :closeOnPressEscape="!saving && !builtinSaving"
     :showClose="!saving && !builtinSaving"
     @closed="resetForm">
-    <el-tabs v-if="!provider" v-model="addMode" class="providerTabs">
+    <el-tabs v-if="!provider && !official" v-model="addMode" class="providerTabs">
       <el-tab-pane label="内置供应商" name="builtin" :disabled="busy" />
       <el-tab-pane label="自定义供应商" name="custom" :disabled="busy" />
     </el-tabs>
-    <div class="providerLayout" :class="{ providerEditing: !!provider || addMode === 'custom' }">
-      <aside v-if="!provider && addMode === 'builtin'" class="providerSidebar" aria-label="选择厂商">
+    <div class="providerLayout" :class="{ providerEditing: official || !!provider || addMode === 'custom' }">
+      <aside v-if="!official && !provider && addMode === 'builtin'" class="providerSidebar" aria-label="选择厂商">
         <button
           v-for="item in vendors"
           :key="item.id"
@@ -51,7 +51,7 @@
         <section v-else class="providerContent">
           <el-form ref="providerForm" :model="form" :rules="rules" labelPosition="top" :disabled="saving" class="customProviderForm">
             <h4 class="sectionTitle">连接配置</h4>
-            <div class="formGrid">
+            <div v-if="provider?.id !== 'apiopencc'" class="formGrid">
               <el-form-item label="Provider ID" prop="id"><el-input v-model="form.id" placeholder="例如 myProvider" /></el-form-item>
               <el-form-item label="显示名称" prop="label"><el-input v-model="form.label" placeholder="供应商的显示名称" /></el-form-item>
               <el-form-item label="API 地址" prop="apiUrl" required><el-input v-model="form.apiUrl" dir="ltr" placeholder="https://api.example.com/v1" /></el-form-item>
@@ -62,9 +62,9 @@
               </el-form-item>
             </div>
             <el-form-item label="API 密钥" prop="apiKey">
-              <el-input v-model="form.apiKey" type="password" dir="ltr" showPassword autocomplete="off" placeholder="本地无鉴权服务可留空" />
+              <el-input v-model="form.apiKey" type="password" dir="ltr" showPassword autocomplete="off" :placeholder="provider?.id === 'apiopencc' ? '请输入 OpenCC API Key' : '本地无鉴权服务可留空'" />
             </el-form-item>
-            <el-form-item label="自定义请求头" prop="headers" class="requestHeaders">
+            <el-form-item v-if="provider?.id !== 'apiopencc'" label="自定义请求头" prop="headers" class="requestHeaders">
               <div class="headersEditor">
                 <div v-for="item in form.headers" :key="item.key" class="headerRow">
                   <el-input v-model="item.name" class="headerName" dir="ltr" autocomplete="off" placeholder="请求头名称" aria-label="请求头名称" />
@@ -213,7 +213,7 @@ import { modelIcon } from "@toonflow/model-icons";
 import { thinkingLevels, type ThinkingLevel, type ReasoningEfforts } from "@toonflow/server/modelReasoning";
 import addProviderDialog from "./addProviderDialog.vue";
 
-const props = defineProps<{ provider?: CustomProvider }>();
+const props = defineProps<{ provider?: CustomProvider; official?: boolean }>();
 const visible = defineModel<boolean>({ default: false });
 const addMode = ref<"builtin" | "custom">("builtin");
 const { vendors, selectedProvider, activeProvider, listLoading, sourceLoading, listError, sourceError, listRefresh, sourceRefresh } = useBuiltinProviders<BuiltinLanguageProvider>(
@@ -297,6 +297,7 @@ watch(visible, (value) => {
       const { models: providerModels, id, label, apiUrl, protocol, apiKey, headers } = props.provider;
       Object.assign(form, { id, label, apiUrl, protocol, apiKey });
       form.headers = Object.entries(headers ?? {}).map(([name, value]) => ({ key: crypto.randomUUID(), name, value }));
+      if (id === "apiopencc") Object.assign(form, { label: "OpenCC", apiUrl: "https://apiopencc.com/v1", protocol: "openai-completions", headers: [] });
       models.value = providerModels.map((item) => ({ ...item, key: crypto.randomUUID() }));
     }
   }

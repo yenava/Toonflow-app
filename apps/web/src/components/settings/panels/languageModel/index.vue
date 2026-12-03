@@ -1,9 +1,9 @@
 <template>
   <div class="providerList">
     <div class="itemList">
-      <apiopenccProviderCard scope="text" :installed="!!apiopenccProvider" :disabled="busy" @configure="openProvider(apiopenccProvider)" />
-      <el-card v-for="item in visibleProviders" :key="item.id" class="providerItem" shadow="never">
-        <div class="providerHeader">
+      <apiopenccProviderCard v-if="!apiopenccProvider" scope="text" :disabled="busy" @configure="configureOfficial()" />
+      <component :is="item.id === 'apiopencc' ? apiopenccProviderCard : ElCard" v-for="item in visibleProviders" :key="item.id" class="providerItem" shadow="never" v-bind="item.id === 'apiopencc' ? { scope: 'text', disabled: busy } : {}" @configure="openProvider(item)">
+        <div v-if="item.id !== 'apiopencc'" class="providerHeader">
           <div v-if="item.icon" class="providerMark" aria-hidden="true">
             <img class="providerLogo" :src="item.icon" alt="" />
           </div>
@@ -24,24 +24,24 @@
             <el-popconfirm v-if="upgradeVersion(item)" title="升级会用新版替换此供应商的地址、请求头和模型列表，API Key 保留。确定升级？" width="280" confirmButtonText="升级" cancelButtonText="取消" @confirm="upgradeProvider(item)">
               <template #reference><el-button text type="warning" :icon="IconArrowUp" :loading="upgradingId === item.id" :disabled="busy">升级</el-button></template>
             </el-popconfirm>
-            <el-button text :icon="IconEdit" :disabled="busy" @click="openProvider(item)">编辑</el-button>
+            <el-button v-if="item.id !== 'apiopencc'" text :icon="IconEdit" :disabled="busy" @click="openProvider(item)">编辑</el-button>
             <el-popconfirm title="确定删除此供应商及其模型？" confirmButtonText="删除" cancelButtonText="取消" @confirm="deleteProvider(item.id)">
               <template #reference><el-button text type="danger" :icon="IconTrash" :loading="deletingId === item.id" :disabled="busy">删除</el-button></template>
             </el-popconfirm>
           </el-space>
         </div>
-      </el-card>
+      </component>
     </div>
     <div class="providerActions">
       <el-button class="addButton" :icon="IconPlus" @click="openProvider()">添加供应商</el-button>
     </div>
-    <component :is="addCustomProviderDialog" v-model="providerDialogVisible" :provider="editingProvider" />
+    <component :is="addCustomProviderDialog" v-model="providerDialogVisible" :provider="editingProvider" :official="official" />
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref, shallowRef, type Component } from "vue";
-import { ElMessage } from "element-plus";
+import { ElCard, ElMessage } from "element-plus";
 import { customProviders, saveSettings, type CustomProvider } from "@/stores/settings";
 import { IconPlus, IconEdit, IconTrash, IconArrowUp } from "@tabler/icons-vue";
 import { getBuiltinSource, useBuiltinUpgrades, type BuiltinLanguageProvider } from "@/lib/builtinProviders";
@@ -63,7 +63,14 @@ function getProviderVersion(provider: CustomProvider) {
   return typeof version === "string" ? version.trim() : "";
 }
 
+const official = ref(false);
+function configureOfficial() {
+  openProvider();
+  official.value = true;
+}
+
 function openProvider(provider?: CustomProvider) {
+  official.value = false;
   if (provider?.id.toLowerCase() === "toonflow") return;
   addCustomProviderDialog.value ??= defineAsyncComponent(() => import("./addCustomProviderDialog.vue"));
   editingProvider.value = provider;

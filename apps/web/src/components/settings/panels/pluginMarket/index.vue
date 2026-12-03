@@ -8,8 +8,9 @@
           </button>
         </nav>
         <div class="marketLinks">
+          <el-button size="small" text @click="marketAccountVisible = true">市场账号</el-button>
           <el-button tag="a" href="https://api.toonflow.net/console/plugIn" target="_blank" rel="noopener noreferrer" size="small" text :icon="IconExternalLink">
-            网页版市场
+            Toonflow 插件市场
           </el-button>
           <el-button tag="a" href="https://qcn7xdsqgc4z.feishu.cn/docx/KNBNd9naqolsy6xjAOCcEAkqnRd" target="_blank" rel="noopener noreferrer" size="small" text :icon="IconBook">
             开发者文档
@@ -28,7 +29,7 @@
             plain
             :icon="IconCloudUpload"
             :disabled="!accountToken"
-            :title="accountToken ? '上传插件到市场' : '请先在账号与余额中登录'"
+            :title="accountToken ? '上传插件到市场' : '请先在市场账号中登录'"
             @click="openUpload()">上传插件</el-button>
           <template v-if="activeTab === 'installed'">
             <el-button size="small" type="primary" :icon="IconUpload" :loading="installing" aria-label="安装本地插件" @click="pluginFileInput?.click()">
@@ -71,6 +72,9 @@
       </div>
     </div>
 
+    <el-dialog v-model="marketAccountVisible" title="Toonflow 插件市场账号" width="min(780px, 92vw)" appendToBody destroyOnClose>
+      <marketAccount :visible="marketAccountVisible" />
+    </el-dialog>
     <ffmpeg v-if="activeTab === 'ffmpeg'" :visible />
     <mcpServers v-else-if="activeTab === 'mcp'" :visible />
     <localModels v-else-if="activeTab === 'localModels'" :visible />
@@ -82,7 +86,7 @@
         </el-alert>
         <p v-if="checkingPluginExistence" class="listStatus" role="status">正在检查插件是否已在市场中…</p>
       </template>
-      <el-alert v-else-if="!accountToken" class="loadError" title="请先在账号与余额中登录 Toonflow 账号，再浏览和收藏插件。" type="info" :closable="false" showIcon />
+      <el-alert v-else-if="!accountToken" class="loadError" title="请先在市场账号中登录 Toonflow 账号，再浏览和收藏插件。" type="info" :closable="false" showIcon />
       <el-alert v-else-if="marketError" class="loadError" :title="marketError" type="error" :closable="false" showIcon>
         <el-button size="small" @click="marketRefreshKey++">重试</el-button>
       </el-alert>
@@ -257,7 +261,7 @@
                 </el-button>
               </el-badge>
               <el-popconfirm
-                v-if="plugin.author !== 'Toonflow' || plugin.type === 'skill' || plugin.type === 'agent' || plugin.type === 'ext'"
+                v-if="!plugin.builtin || plugin.type === 'skill' || plugin.type === 'agent' || plugin.type === 'ext'"
                 :title="`确定卸载“${plugin.displayName}”${plugin.type === 'skill' ? '及其附属文件' : ''}吗？`"
                 width="280"
                 confirmButtonText="卸载"
@@ -359,6 +363,7 @@
 </template>
 
 <script setup lang="ts">
+import marketAccount from "../account/index.vue";
 import { translate } from "@toonflow/i18n/vue";
 import axios from "axios";
 import parse from "semver/functions/parse";
@@ -384,6 +389,7 @@ import a2aSettingsDialog from "./a2aSettingsDialog.vue";
 import type { Plugin, PluginType } from "./types";
 import { installPluginFile } from "../../installPluginFile";
 
+const marketAccountVisible = ref(false);
 const { visible = true } = defineProps<{ visible?: boolean }>();
 // ACT: Agent 插件市场仍在测试，暂时关闭入口。
 const agentMarketEnabled = false;
@@ -738,7 +744,7 @@ function applySearch() {
 }
 
 function errorMessage(error: unknown, fallback: string) {
-  if (error instanceof Error && "status" in error && error.status === 401) return translate("账号登录已失效，请到账号与余额重新登录");
+  if (error instanceof Error && "status" in error && error.status === 401) return translate("市场账号登录已失效，请到市场账号重新登录");
   if (axios.isAxiosError(error)) return typeof error.response?.data?.message === "string" ? error.response.data.message : fallback;
   return error instanceof Error ? error.message : fallback;
 }
@@ -918,7 +924,7 @@ async function updatePlugin(plugin: Plugin, action: "setEnabled" | "uninstall", 
     loading.value ||
     pendingPlugins.value.has(plugin.key) ||
     exportingPlugins.value.has(plugin.key) ||
-    (action === "uninstall" && plugin.author === "Toonflow" && (plugin.type === "node" || plugin.type === "tool"))
+    (action === "uninstall" && plugin.builtin && (plugin.type === "node" || plugin.type === "tool"))
   )
     return;
   pendingPlugins.value.add(plugin.key);

@@ -1,18 +1,8 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=header&text=Toonflow&fontSize=90&fontColor=ffffff&animation=fadeIn&fontAlignY=50" alt="Toonflow" width="100%" />
+<img src="../images/logo.png" alt="OpenCC" width="100" />
 
-<p>
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
-  </a>
-  &nbsp;|&nbsp;
-  <a href="https://gitee.com/HBAI-Ltd/Toonflow-app">
-    <img src="https://img.shields.io/badge/Gitee-C71D23?style=flat-square&logo=gitee&logoColor=white" alt="Gitee" />
-  </a>
-  &nbsp;|&nbsp;
-  <a href="https://atomgit.com/HBAI-Ltd/Toonflow-app">
-    <img src="../images/atomgitLogo.svg" alt="AtomGit" height="20" />
-  </a>
-</p>
+# OpenCC
+
+[OpenCC](https://apiopencc.com) · [API Key & models](../../apiopencc.md) · [Upstream: Toonflow](https://github.com/HBAI-Ltd/Toonflow-app)
 
 <p align="center">
   <a href="../../README.md">简体中文</a> |
@@ -42,177 +32,6 @@
 
 > 🌐 **22개 인터페이스 언어 지원** · [지원 언어 보기](#languages)
 
-<div align="center">
-
-<p align="center">
-  <img src="../images/logo.png" alt="Toonflow 로고" width="120" height="120" />
-</p>
-
-<a href="https://git.io/typing-svg">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&size=40&duration=3000&pause=1000&color=FFFFFF&center=true&vCenter=true&width=600&lines=Toonflow;AI%20Short%20Drama%20Studio;Turn%20ideas%20into%20stories" />
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=40&duration=3000&pause=1000&color=000000&center=true&vCenter=true&width=600&lines=Toonflow;AI%20Short%20Drama%20Studio;Turn%20ideas%20into%20stories" alt="Toonflow · AI 숏드라마 스튜디오 · 아이디어를 이야기로" width="600" />
-  </picture>
-</a>
-
-<p align="center">
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/stargazers">
-    <img src="https://img.shields.io/github/stars/HBAI-Ltd/Toonflow-app?style=for-the-badge&logo=github" alt="스타 배지" />
-  </a>
-  <a href="../../LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="MIT License 배지" />
-  </a>
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/releases">
-    <img src="https://img.shields.io/github/v/release/HBAI-Ltd/Toonflow-app?style=for-the-badge" alt="릴리스" />
-  </a>
-</p>
-<p align="center">
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/network/members">
-    <img src="https://img.shields.io/github/forks/HBAI-Ltd/Toonflow-app?style=for-the-badge&logo=github&color=orange" alt="포크 배지" />
-  </a>
-  <a href="https://atomgit.com/HBAI-Ltd/Toonflow-app">
-    <img src="https://img.shields.io/badge/AtomGit-G--Star%20No.540-FF6B35?style=for-the-badge&logo=git&logoColor=white" alt="AtomGit G-Star No.540" />
-  </a>
-  <a href="https://discord.gg/HEjKmpNpAZ">
-    <img src="https://img.shields.io/badge/Discord-Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" />
-  </a>
-</p>
-<p align="center">
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/issues">
-    <img src="https://img.shields.io/github/issues/HBAI-Ltd/Toonflow-app?style=for-the-badge&color=F48D73" alt="이슈" />
-  </a>
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/graphs/contributors">
-    <img src="https://img.shields.io/github/contributors/HBAI-Ltd/Toonflow-app?style=for-the-badge&color=2088FF" alt="기여자" />
-  </a>
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/commits">
-    <img src="https://img.shields.io/github/last-commit/HBAI-Ltd/Toonflow-app?style=for-the-badge&color=blueviolet" alt="최근 커밋" />
-  </a>
-</p>
-<p align="center">
-  <img src="https://ziadoua.github.io/m3-Markdown-Badges/badges/TypeScript/typescript2.svg" alt="TypeScript" height="28" />&nbsp;
-  <img src="https://img.shields.io/badge/Bun-1.4.5-14151A?style=for-the-badge&logo=bun&logoColor=white" alt="Bun 1.4.5" />&nbsp;
-  <img src="https://img.shields.io/badge/Vue-3-42B883?style=for-the-badge&logo=vuedotjs&logoColor=white" alt="Vue 3" />&nbsp;
-  <img src="https://img.shields.io/badge/Desktop-Electrobun-8257E5?style=for-the-badge" alt="Electrobun" />
-</p>
-
-<p align="center">
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/daily?language=HTML" alt="HBAI-Ltd/Toonflow-app | Trendshift HTML Repository Of The Day" width="250" height="55" />
-  </a>
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/daily?language=Vue" alt="HBAI-Ltd/Toonflow-app | Trendshift Vue Repository Of The Day" width="250" height="55" />
-  </a>
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/daily?language=TypeScript" alt="HBAI-Ltd/Toonflow-app | Trendshift TypeScript Repository Of The Day" width="250" height="55" />
-  </a>
-</p>
-<p align="center">
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/weekly?language=Vue" alt="HBAI-Ltd/Toonflow-app | Trendshift Vue Repository Of The Week" width="250" height="55" />
-  </a>
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/weekly?language=HTML" alt="HBAI-Ltd/Toonflow-app | Trendshift HTML Repository Of The Week" width="250" height="55" />
-  </a>
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/weekly?language=TypeScript" alt="HBAI-Ltd/Toonflow-app | Trendshift TypeScript Repository Of The Week" width="250" height="55" />
-  </a>
-</p>
-<p align="center">
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/monthly?language=HTML" alt="HBAI-Ltd/Toonflow-app | Trendshift HTML Repository Of The Month" width="250" height="55" />
-  </a>
-</p>
-
-**숏드라마, 모션 코믹스, 영상 제작을 위한 오픈 소스 AI 플랫폼**
-
-> 🚀 **한곳에서 완성하는 숏드라마 제작**：대본 작성, 자산 관리, 이미지·영상 생성을 통합하고, 무한 캔버스에서 전체 제작 과정을 구성하세요.
-
-</div>
-
-<div align="center">
-  <table>
-    <tr>
-      <td width="50%" align="center">
-        <a href="../images/gStar.png">
-          <img src="../images/gStar.png" alt="Toonflow AtomGit G-Star 인증서 No.540" width="100%" />
-        </a>
-      </td>
-      <td width="50%" align="center">
-        <a href="../images/gvp.jpg">
-          <img src="../images/gvp.jpg" alt="Toonflow Gitee GVP 인증서" width="100%" />
-        </a>
-      </td>
-    </tr>
-  </table>
-</div>
-
-<p align="center">
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/releases">다운로드</a> ·
-  <a href="https://qcn7xdsqgc4z.feishu.cn/docx/RXFqdgR2Xo0dXZxGfd0cZCGgnwf">사용 가이드</a> ·
-  <a href="https://api.toonflow.net/console/plugIn">플러그인 마켓</a> ·
-  <a href="https://qcn7xdsqgc4z.feishu.cn/docx/KNBNd9naqolsy6xjAOCcEAkqnRd">개발자 문서</a> ·
-  <a href="https://api.toonflow.net/">공식 모델 플랫폼</a>
-</p>
-
-<p align="center">
-  📺 <a href="https://www.bilibili.com/video/BV1hbpb6xETF">제품 소개 영상</a> ·
-  <a href="https://www.bilibili.com/video/BV1z4sS6NEA3">TrumanMap 프리비즈 데모</a>
-</p>
-
-<p align="center">🔥 Toonflow를 기반으로 만든 숏드라마가 훙궈(红果)에서 수백만, 수천만, 1억 회 이상 조회수를 기록했습니다. <a href="#works">작품 보기</a></p>
-
-https://github.com/user-attachments/assets/56d81114-7521-454c-9ec9-972567eddda9
-
----
-
-## 1. 💛 후원과 지원
-
-Toonflow 오픈 소스 프로젝트를 지원해 주시는 다음 파트너 여러분께 감사드립니다.
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://metaso.cn/minimax-h3/?s=toon"><img src="../images/sponsors/metaso.svg" alt="Metaso" height="28" valign="middle" /> <strong>Metaso</strong></a>
-      <br />
-      <sub>합리적인 비용의 MiniMax H3 영상 생성: 768P는 초당 단 ¥0.09, 2K는 초당 ¥0.15(CNY)입니다. 네이티브 2K, 영상·음성 동기화, OpenAI 호환 API, ComfyUI, 무한 캔버스를 지원하며 GPU를 직접 구축할 필요가 없습니다. <a href="https://metaso.cn/minimax-h3/?s=toon">전용 링크로 가입</a>하면 보너스 크레딧과 특별 혜택을 받을 수 있습니다. 비즈니스 문의는 WeChat의 metasota12로 연락해 주세요.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://go.apimart.ai/gh-toonflow-app"><img src="../images/sponsors/apiMart.jpg" alt="APIMart" height="28" valign="middle" /> <strong>APIMart</strong></a>
-      <br />
-      <sub>프로젝트를 후원해 주신 APIMart에 감사드립니다! APIMart는 AI 이미지·영상 생성용 저렴한 API 플랫폼입니다. GPT-Image-2는 이미지당 $0.006부터 시작하여 $1로 160장 이상을 생성할 수 있습니다. 이미지와 영상에 하나의 비동기 API를 사용하며, 작업을 제출해 ID를 받은 뒤 콜백으로 결과를 받습니다. 이미지 10,000장을 일괄 처리해도 시간 초과가 없으며 코드 수정 없이 모델을 변경할 수 있습니다. 월정액 없이 사용한 만큼만 결제합니다. <a href="https://go.apimart.ai/gh-toonflow-app">여기에서 가입</a>하여 시작하세요.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://www.compshare.cn/video-studio?ytag=GPU_YY_YX_git_toonflow"><img src="../images/sponsors/compShare.png" alt="CompShare" height="28" valign="middle" /> <strong>CompShare</strong></a>
-      <br />
-      <sub>CompShare는 텍스트 기반 영상 생성, 첫 프레임·마지막 프레임 제어, 통합 참조 모드를 포함한 합리적인 H3 영상 생성 서비스를 제공합니다. 최대 30초 길이의 네이티브 2K 영상을 생성할 수 있으며 768P는 초당 단 CNY 0.08입니다. API 사용, 기업용 높은 동시 처리량, 셀프서비스 청구서 발급을 지원합니다.</sub>
-      <br /><br />
-      <sub>🎁 <a href="https://www.compshare.cn/video-studio?ytag=GPU_YY_YX_git_toonflow">전용 링크로 가입</a>하면 CNY 5 상당의 무료 체험 크레딧을 드립니다!</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://weimeta.cn/console/invite/accept?aff=INV202611191734123p9JeY"><img src="../images/sponsors/weimeta.svg" alt="WEIMETA AI" height="28" valign="middle" /> <strong>WEIMETA AI</strong></a>
-      <br />
-      <sub>WEIMETA AI는 DeepSeek, GLM, Kimi, Seedream, Seedance, Wan, MiniMax H3 등 주요 모델을 모아 가성비 높은 AI 텍스트·이미지·영상 생성 서비스를 제공합니다. 텍스트-이미지, 이미지-이미지, 텍스트-영상, 이미지-영상을 지원하며 통합 API로 여러 모델을 유연하게 호출해 기업용 AI 콘텐츠 제작에 활용할 수 있습니다. 기업급 데이터 암호화 전송과 멀티테넌트 격리를 적용했고 중국 등급보호 3급 보안 평가를 통과했습니다.</sub>
-      <br /><br />
-      <sub>🎁 <a href="https://weimeta.cn/console/invite/accept?aff=INV202611191734123p9JeY">전용 링크로 가입</a>하면 WEIMETA AI 멀티모달 모델 서비스를 체험할 수 있습니다. 기간 한정으로 100위안 충전 시 15위안을 추가로 드립니다. 비즈니스 문의 WeChat: WeiMeta_AI666</sub>
-    </td>
-  </tr>
-</table>
-
-<details>
-<summary><strong>👉 후원 참여하기 👈</strong></summary>
-
-<p align="center">
-  <img src="../images/businessQr.png" alt="비즈니스 문의용 WeChat QR 코드" width="200" />
-</p>
-
-<p align="center"><sub>이 연락처는 비즈니스 문의 전용이며 기술 지원은 제공하지 않습니다. 사용 관련 질문은 커뮤니티 그룹에서, 기능 요청과 버그 제보는 피드백 양식으로 보내 주세요. 양해해 주셔서 감사합니다.</sub></p>
-
-</details>
-
----
-
 ## 2. 🌟 주요 기능
 
 | 기능 | 설명 |
@@ -230,7 +49,7 @@ Toonflow 오픈 소스 프로젝트를 지원해 주시는 다음 파트너 여�
 
 ### 자주 묻는 질문
 
-**Toonflow란?** AI 숏드라마, AI 웹툰 영상, AI 영상을 만드는 오픈소스 플랫폼입니다.
+**OpenCC란?** AI 숏드라마, AI 웹툰 영상, AI 영상을 만드는 오픈소스 플랫폼입니다.
 
 **무료인가요?** MIT 라이선스로 무료 자체 배포가 가능하며, 외부 모델 API는 유료일 수 있습니다.
 
@@ -257,13 +76,13 @@ Toonflow 오픈 소스 프로젝트를 지원해 주시는 다음 파트너 여�
 https://github.com/user-attachments/assets/bb2f7bfe-46de-44ff-b3b3-95379f9d4b20
 
 <p align="center">
-  <a href="../images/screenshots/trumanMapTimeline.webp"><img src="../images/screenshots/trumanMapTimeline.webp" alt="Toonflow · 대본만 붙이면 3D 프리비즈" width="100%" /></a>
+  <a href="../images/screenshots/trumanMapTimeline.webp"><img src="../images/screenshots/trumanMapTimeline.webp" alt="OpenCC · 대본만 붙이면 3D 프리비즈" width="100%" /></a>
 </p>
 
 <table>
   <tr>
-    <td width="50%"><a href="../images/screenshots/trumanMapShot.webp"><img src="../images/screenshots/trumanMapShot.webp" alt="Toonflow · 대본만 붙이면 3D 프리비즈" width="100%" /></a></td>
-    <td width="50%"><a href="../images/screenshots/trumanMapStreet.webp"><img src="../images/screenshots/trumanMapStreet.webp" alt="Toonflow · 대본만 붙이면 3D 프리비즈" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapShot.webp"><img src="../images/screenshots/trumanMapShot.webp" alt="OpenCC · 대본만 붙이면 3D 프리비즈" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapStreet.webp"><img src="../images/screenshots/trumanMapStreet.webp" alt="OpenCC · 대본만 붙이면 3D 프리비즈" width="100%" /></a></td>
   </tr>
 </table>
 
@@ -272,13 +91,13 @@ https://github.com/user-attachments/assets/bb2f7bfe-46de-44ff-b3b3-95379f9d4b20
 성벽, 거리, 수로, 사찰, 산까지 1,500개 이상의 오브젝트.
 
 <p align="center">
-  <a href="../images/screenshots/trumanMapTown.webp"><img src="../images/screenshots/trumanMapTown.webp" alt="Toonflow · 끝이 보이지 않는 강남 수향 마을" width="100%" /></a>
+  <a href="../images/screenshots/trumanMapTown.webp"><img src="../images/screenshots/trumanMapTown.webp" alt="OpenCC · 끝이 보이지 않는 강남 수향 마을" width="100%" /></a>
 </p>
 
 <table>
   <tr>
-    <td width="50%"><a href="../images/screenshots/trumanMapAerial.webp"><img src="../images/screenshots/trumanMapAerial.webp" alt="Toonflow · 끝이 보이지 않는 강남 수향 마을" width="100%" /></a></td>
-    <td width="50%"><a href="../images/screenshots/trumanMapTemple.webp"><img src="../images/screenshots/trumanMapTemple.webp" alt="Toonflow · 끝이 보이지 않는 강남 수향 마을" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapAerial.webp"><img src="../images/screenshots/trumanMapAerial.webp" alt="OpenCC · 끝이 보이지 않는 강남 수향 마을" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapTemple.webp"><img src="../images/screenshots/trumanMapTemple.webp" alt="OpenCC · 끝이 보이지 않는 강남 수향 마을" width="100%" /></a></td>
   </tr>
 </table>
 
@@ -286,8 +105,8 @@ https://github.com/user-attachments/assets/bb2f7bfe-46de-44ff-b3b3-95379f9d4b20
 
 <table>
   <tr>
-    <td width="50%"><a href="../images/screenshots/trumanMapSets.webp"><img src="../images/screenshots/trumanMapSets.webp" alt="Toonflow · 64개 세트 + 8만 개 이상의 에셋" width="100%" /></a></td>
-    <td width="50%"><a href="../images/screenshots/trumanMapAssets.webp"><img src="../images/screenshots/trumanMapAssets.webp" alt="Toonflow · 64개 세트 + 8만 개 이상의 에셋" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapSets.webp"><img src="../images/screenshots/trumanMapSets.webp" alt="OpenCC · 64개 세트 + 8만 개 이상의 에셋" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapAssets.webp"><img src="../images/screenshots/trumanMapAssets.webp" alt="OpenCC · 64개 세트 + 8만 개 이상의 에셋" width="100%" /></a></td>
   </tr>
 </table>
 
@@ -295,12 +114,12 @@ https://github.com/user-attachments/assets/bb2f7bfe-46de-44ff-b3b3-95379f9d4b20
 
 <table>
   <tr>
-    <td width="50%"><a href="../images/screenshots/trumanMapRain.webp"><img src="../images/screenshots/trumanMapRain.webp" alt="Toonflow · 날씨, 시간, 지형을 원클릭으로" width="100%" /></a></td>
-    <td width="50%"><a href="../images/screenshots/trumanMapBrush.webp"><img src="../images/screenshots/trumanMapBrush.webp" alt="Toonflow · 날씨, 시간, 지형을 원클릭으로" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapRain.webp"><img src="../images/screenshots/trumanMapRain.webp" alt="OpenCC · 날씨, 시간, 지형을 원클릭으로" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapBrush.webp"><img src="../images/screenshots/trumanMapBrush.webp" alt="OpenCC · 날씨, 시간, 지형을 원클릭으로" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="../images/screenshots/trumanMapWorld.webp"><img src="../images/screenshots/trumanMapWorld.webp" alt="Toonflow · 날씨, 시간, 지형을 원클릭으로" width="100%" /></a></td>
-    <td width="50%"><a href="../images/screenshots/trumanMapHome.webp"><img src="../images/screenshots/trumanMapHome.webp" alt="Toonflow · 날씨, 시간, 지형을 원클릭으로" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapWorld.webp"><img src="../images/screenshots/trumanMapWorld.webp" alt="OpenCC · 날씨, 시간, 지형을 원클릭으로" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapHome.webp"><img src="../images/screenshots/trumanMapHome.webp" alt="OpenCC · 날씨, 시간, 지형을 원클릭으로" width="100%" /></a></td>
   </tr>
 </table>
 
@@ -312,29 +131,29 @@ https://github.com/user-attachments/assets/bb2f7bfe-46de-44ff-b3b3-95379f9d4b20
 
 <table>
   <tr>
-    <td width="50%"><a href="../images/screenshots/canvasNodeMenu.webp"><img src="../images/screenshots/canvasNodeMenu.webp" alt="Toonflow · 무한 캔버스 + AI 어시스턴트" width="100%" /></a></td>
-    <td width="50%"><a href="../images/screenshots/canvasAgent.webp"><img src="../images/screenshots/canvasAgent.webp" alt="Toonflow · 무한 캔버스 + AI 어시스턴트" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/canvasNodeMenu.webp"><img src="../images/screenshots/canvasNodeMenu.webp" alt="OpenCC · 무한 캔버스 + AI 어시스턴트" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/canvasAgent.webp"><img src="../images/screenshots/canvasAgent.webp" alt="OpenCC · 무한 캔버스 + AI 어시스턴트" width="100%" /></a></td>
   </tr>
 </table>
 
 ### 하이라이트 7 | 다중 레퍼런스 영상 생성
 
 <p align="center">
-  <a href="../images/screenshots/videoGenerationNode.webp"><img src="../images/screenshots/videoGenerationNode.webp" alt="Toonflow · 다중 레퍼런스 영상 생성" width="100%" /></a>
+  <a href="../images/screenshots/videoGenerationNode.webp"><img src="../images/screenshots/videoGenerationNode.webp" alt="OpenCC · 다중 레퍼런스 영상 생성" width="100%" /></a>
 </p>
 
 ### 하이라이트 8 | 대본 문서와 작업 폴더
 
 <p align="center">
-  <a href="../images/screenshots/canvasDocument.webp"><img src="../images/screenshots/canvasDocument.webp" alt="Toonflow · 대본 문서와 작업 폴더" width="100%" /></a>
+  <a href="../images/screenshots/canvasDocument.webp"><img src="../images/screenshots/canvasDocument.webp" alt="OpenCC · 대본 문서와 작업 폴더" width="100%" /></a>
 </p>
 
 ### 하이라이트 9 | 홈과 에셋 라이브러리
 
 <table>
   <tr>
-    <td width="50%"><a href="../images/screenshots/home.webp"><img src="../images/screenshots/home.webp" alt="Toonflow · 홈과 에셋 라이브러리" width="100%" /></a></td>
-    <td width="50%"><a href="../images/screenshots/assetLibrary.webp"><img src="../images/screenshots/assetLibrary.webp" alt="Toonflow · 홈과 에셋 라이브러리" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/home.webp"><img src="../images/screenshots/home.webp" alt="OpenCC · 홈과 에셋 라이브러리" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/assetLibrary.webp"><img src="../images/screenshots/assetLibrary.webp" alt="OpenCC · 홈과 에셋 라이브러리" width="100%" /></a></td>
   </tr>
 </table>
 
@@ -343,7 +162,7 @@ https://github.com/user-attachments/assets/bb2f7bfe-46de-44ff-b3b3-95379f9d4b20
 더 많은 플러그인은 [웹 플러그인 마켓](https://api.toonflow.net/console/plugIn)에서.
 
 <p align="center">
-  <a href="../images/screenshots/pluginMarket.webp"><img src="../images/screenshots/pluginMarket.webp" alt="Toonflow · 플러그인 마켓" width="100%" /></a>
+  <a href="../images/screenshots/pluginMarket.webp"><img src="../images/screenshots/pluginMarket.webp" alt="OpenCC · 플러그인 마켓" width="100%" /></a>
 </p>
 
 ---
@@ -354,22 +173,22 @@ https://github.com/user-attachments/assets/bb2f7bfe-46de-44ff-b3b3-95379f9d4b20
 
 | 운영 체제 | GitHub |
 | --- | --- |
-| Windows | [릴리스](https://github.com/HBAI-Ltd/Toonflow-app/releases) |
-| macOS | [릴리스](https://github.com/HBAI-Ltd/Toonflow-app/releases) |
-| Android ARM64 | [APK 다운로드](https://github.com/HBAI-Ltd/Toonflow-app/releases/latest) |
+| Windows | [릴리스](https://github.com/yenava/Toonflow-app/releases) |
+| macOS | [릴리스](https://github.com/yenava/Toonflow-app/releases) |
+| Android ARM64 | [APK 다운로드](https://github.com/yenava/Toonflow-app/releases/latest) |
 
 Android 앱은 ARM64 기기만 지원합니다. 릴리스 페이지에서 `toonflow-VERSION-android-arm64.apk`를 다운로드하여 설치하세요. 로컬 Bun 백엔드가 포함되어 독립적으로 실행할 수 있습니다. 홈 화면의 ‘기기 연결’에서 QR 코드를 스캔하거나 연결 정보를 직접 입력하여 공유가 켜진 컴퓨터나 원격 백엔드에 LAN 또는 인터넷을 통해 연결할 수 있습니다.
 
 Windows 설치 프로그램은 WebView2를 자동으로 감지하고 설치합니다. 설치 후 앱이 바로 종료되면 [WebView2 다운로드 페이지](https://developer.microsoft.com/microsoft-edge/webview2/)에서 런타임을 직접 다운로드하여 설치하세요.
 
-macOS(Apple Silicon)에서는 Toonflow를 응용 프로그램 폴더로 끌어다 놓고 바로 실행하세요. 미리 터미널 명령을 실행할 필요는 없습니다. macOS에서 보안 경고가 표시되면 아래 순서대로 진행하세요.
+macOS(Apple Silicon)에서는 OpenCC를 응용 프로그램 폴더로 끌어다 놓고 바로 실행하세요. 미리 터미널 명령을 실행할 필요는 없습니다. macOS에서 보안 경고가 표시되면 아래 순서대로 진행하세요.
 
 <details>
-<summary><strong>macOS에서 Toonflow를 설치하거나 실행할 수 없는 경우</strong></summary>
+<summary><strong>macOS에서 OpenCC를 설치하거나 실행할 수 없는 경우</strong></summary>
 
-**1. 개인정보 보호 및 보안에서 Toonflow 허용**
+**1. 개인정보 보호 및 보안에서 OpenCC 허용**
 
-개발자를 확인할 수 없거나 Apple이 악성 소프트웨어 여부를 확인할 수 없다는 경고가 나오면 먼저 Toonflow 실행을 시도하세요. 그런 다음 시스템 설정 → 개인정보 보호 및 보안에서 Toonflow가 차단되었다는 메시지를 찾아 ‘확인 없이 열기’를 누르고 안내에 따라 확인하세요. [Apple 공식 안내](https://support.apple.com/zh-cn/102445)를 참고하세요.
+개발자를 확인할 수 없거나 Apple이 악성 소프트웨어 여부를 확인할 수 없다는 경고가 나오면 먼저 OpenCC 실행을 시도하세요. 그런 다음 시스템 설정 → 개인정보 보호 및 보안에서 OpenCC가 차단되었다는 메시지를 찾아 ‘확인 없이 열기’를 누르고 안내에 따라 확인하세요. [Apple 공식 안내](https://support.apple.com/zh-cn/102445)를 참고하세요.
 
 **2. 격리 제한 때문에 여전히 실행되지 않으면 격리 속성 제거 시도**
 
@@ -407,7 +226,7 @@ sudo spctl --master-disable
 소스를 복제한 뒤 저장소 루트에서 다음 명령을 실행하세요.
 
 ```sh
-git clone https://github.com/HBAI-Ltd/Toonflow-app.git
+git clone https://github.com/yenava/Toonflow-app.git
 cd Toonflow-app
 docker compose up -d --build
 ```
@@ -461,7 +280,7 @@ bun --version
 소스를 복제하고 서비스를 시작하세요.
 
 ```sh
-git clone https://github.com/HBAI-Ltd/Toonflow-app.git
+git clone https://github.com/yenava/Toonflow-app.git
 cd Toonflow-app
 bun install --frozen-lockfile
 
@@ -486,94 +305,14 @@ bun run start:server
 
 ---
 
-### 4.5 클라우드 배포
-
-파트너 [AI Galaxy(智星云)](https://www.ai-galaxy.com/)는 실행 환경이 준비된 공식 승인 Toonflow 상용 이미지를 제공합니다. 사용법은 [이미지 배포 그림 가이드](https://mp.weixin.qq.com/s/lq9X1ovQ1_TKeXMOLgicKg?scene=1)를 참고하세요.
-
----
-
-## 5. 🎬 제작 예시
-
-<a id="works"></a>
-
-### 훙궈 인기 작품
-
-🔥 Toonflow를 기반으로 만든 숏드라마가 훙궈(红果)에서 수백만, 수천만, 1억 회 이상 조회수를 기록했습니다.
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/71164bdf-6abe-42d1-b38f-efd270056033" alt="Toonflow 기반 숏드라마 《悍妻进门，扶起一屋软骨头》: 훙궈 조회수 35억, 전체 플랫폼 50억" width="100%" />
-</p>
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/2f94bc21-c261-4933-903f-7c7150defb6f" alt="Toonflow를 기반으로 제작해 훙궈에서 수백만~1억 회 이상 조회수를 기록한 숏드라마 포스터 모음" width="100%" />
-</p>
-
-### 광고 영상
-
-<table>
-  <tr>
-    <td width="50%"><video src="https://github.com/user-attachments/assets/fccf8b46-b8ec-46cb-9574-9273cd1ee9e4" controls width="100%"></video></td>
-    <td width="50%"><video src="https://github.com/user-attachments/assets/b345905e-601f-43be-83a5-305f97a29e44" controls width="100%"></video></td>
-  </tr>
-  <tr>
-    <td width="50%"><video src="https://github.com/user-attachments/assets/fc5880aa-6b9c-4717-af0e-e51f15c4fdc6" controls width="100%"></video></td>
-    <td width="50%"><video src="https://github.com/user-attachments/assets/0816e794-f07d-4bc3-89cd-69c67566c3a6" controls width="100%"></video></td>
-  </tr>
-</table>
-
-### 숏드라마 사례
-
-https://github.com/user-attachments/assets/2d9fddac-dfdf-4640-b030-b09d7f7287e9
-
-데모 영상은 480p로 압축한 버전입니다.
-
----
-
-## 6. 👨‍👩‍👧‍👦 WeChat 커뮤니티
-
-QR 코드를 스캔하여 그룹 초대 도우미에게 연락하세요.
-
-<img src="../images/qr.png" alt="Toonflow 커뮤니티 QR 코드" height="400"/>
-
-아래 아이콘을 눌러 Discord에 참여할 수도 있습니다.
-
-[![Discord 참여하기](https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/67d00cf7266d2c75571aebde_Example.svg)](https://discord.gg/HEjKmpNpAZ)
-
-초대 링크로도 참여할 수 있습니다: [https://discord.gg/HEjKmpNpAZ](https://discord.gg/HEjKmpNpAZ)
-
----
-
-## 7. 💌 문의
-
-📧 이메일: [ltlctools@outlook.com](mailto:ltlctools@outlook.com?subject=Toonflow咨询)
-
----
-
 ## 8. 📜 오픈 소스 라이선스
 
-Toonflow는 [MIT License](../../LICENSE)로 배포됩니다. 타사 의존성과 자산에는 각각의 라이선스와 저작권 고지가 적용됩니다.
+OpenCC는 [MIT License](../../LICENSE)로 배포됩니다. 타사 의존성과 자산에는 각각의 라이선스와 저작권 고지가 적용됩니다.
 
-[![Toonflow 스타 기록](https://api.star-history.com/svg?repos=HBAI-Ltd/Toonflow-app&type=Date)](https://www.star-history.com/#HBAI-Ltd/Toonflow-app&Date)
+[![OpenCC 스타 기록](https://api.star-history.com/svg?repos=yenava/Toonflow-app&type=Date)](https://www.star-history.com/#yenava/Toonflow-app&Date)
 
 > **소급 적용 제외 조항**: v1.0.8 이전 버전을 AGPL-3.0으로 사용한 이용자에게는 계속 AGPL-3.0이 적용됩니다. v1.0.8부터 v1.1.8까지의 버전에는 Apache-2.0 및 추가 약정이 계속 적용됩니다. 이 이용자들에게 이번 라이선스 변경은 적용되지 않습니다.
 
 ---
 
-## 9. 🙏 감사의 말
-
-- **파트너**: 算能云, Tencent Hunyuan 3D, AI Galaxy(智星云).
-- **프로젝트 기여자**: 코드 작성, 문서 개선, 플러그인 공유, 문제 해결에 도움을 주신 모든 분께 감사합니다.
-- **커뮤니티 이용자**: 꾸준히 의견을 보내고, 창작물을 공유하며, 프로젝트를 지원해 주시는 모든 분께 감사합니다.
-
-仰起脸笑的像满月: Codex 20x 개발용 컴퓨팅 자원을 제공했습니다.
-Xi'an Zhongxing Digital Intelligence Technology Co., Ltd.(西安中星数字智能科技有限公司): Apple 인증서 서명을 지원했습니다.
-
-<p align="center"><sub>Free code signing provided by <a href="https://signpath.io/">SignPath.io</a>, certificate by <a href="https://signpath.org/">SignPath Foundation</a>.</sub></p>
-
-<div align="center">
-
-저작권 © 2026 北京爱阿科技有限公司
-
-</div>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=90&section=footer" alt="Toonflow 바닥글" width="100%" />
+Copyright © 2026 北京爱阿科技有限公司

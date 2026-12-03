@@ -154,7 +154,9 @@ export const customProviders = computed<CustomProvider[]>(() => {
   const accountProvider = settings.value.toonflowProvider as CustomProvider | null | undefined;
   if (toonflowAccountToken.value && (accountProvider?.id === "Toonflow" || accountProvider?.id === "toonflow")) providers.unshift(accountProvider);
   return providers.filter((item): item is CustomProvider => !!item && typeof item.id === "string" && typeof item.label === "string" && Array.isArray(item.models)
-    && item.models.every((model: CustomProviderModel) => !!model && typeof model.id === "string" && typeof model.label === "string"));
+    && item.models.every((model: CustomProviderModel) => !!model && typeof model.id === "string" && typeof model.label === "string"))
+    .map(item => item.id === "apiopencc" ? { ...item, label: "OpenCC" } : item)
+    .sort((left, right) => Number(right.id === "apiopencc") - Number(left.id === "apiopencc"));
 });
 
 export const toonflowProviderLoading = ref(false);

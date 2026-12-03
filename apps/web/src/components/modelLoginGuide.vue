@@ -1,19 +1,20 @@
 <template>
   <div class="modelLoginGuide">
-    <span>登录 Toonflow 后即可使用官方模型，无需手动配置 API Key。</span>
-    <el-button type="primary" size="small" @click.stop="openLogin">前往登录</el-button>
+    <span>填写 OpenCC API Key 后即可使用官方模型。</span>
+    <el-button type="primary" size="small" @click.stop="openLogin">配置 API Key</el-button>
   </div>
 </template>
 
 <script setup lang="ts">
 import { inject } from "vue";
 
+const { panel = "mediaModel" } = defineProps<{ panel?: "mediaModel" | "languageModel" }>();
 const emit = defineEmits<{ login: [] }>();
 const openSettingsPanel = inject<(id: string) => void>("openSettingsPanel");
 
 function openLogin() {
   emit("login");
-  openSettingsPanel?.("account");
+  openSettingsPanel?.(panel);
 }
 </script>
 

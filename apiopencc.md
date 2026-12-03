@@ -1,30 +1,30 @@
-# APIOpenCC 版本使用说明
+# OpenCC 版本使用说明
 
-本分支将「文本模型」和「媒体模型」设置顶部的默认供应商入口改为 APIOpenCC。供应商定义随应用提供，无需登录 Toonflow 账号即可添加；其他自定义供应商仍可使用。
+OpenCC 是本工作台的官方模型供应商。在「设置 → 文本模型」或「设置 → 媒体模型」打开 OpenCC 卡片，填写自己的 API Key 即可配置对应模型。
 
 ## 文本模型
 
-1. 打开「设置 → 文本模型」，点击 APIOpenCC 的「添加供应商」。
-2. 填入自己的 APIOpenCC API Key，等待获取模型列表后保存。
+1. 打开「设置 → 文本模型」，点击 OpenCC 的「配置 API Key」。
+2. 填入自己的 OpenCC API Key，等待获取模型列表后保存。
 3. 接口地址为 `https://apiopencc.com/v1`，协议为 `openai-completions`。
 4. 添加后可点击「配置」修改 Key、刷新模型，并删除不需要的非文本模型。模型能否调用以该 Key 的权限为准。
 
 ## 图像模型
 
-1. 打开「设置 → 媒体模型」，点击 APIOpenCC 的「添加供应商」。
-2. 在内置供应商中选择 APIOpenCC，填入自己的 API Key 并保存。
-3. 在图片节点选择 `APIOpenCC / GPT Image 2`，尺寸 `1024x1024`、比例 `1:1`，填写提示词即可文生图。
+1. 打开「设置 → 媒体模型」，点击 OpenCC 的「配置 API Key」。
+2. 填入自己的 API Key 并保存。
+3. 在图片节点选择 `OpenCC / GPT Image 2`，尺寸 `1024x1024`、比例 `1:1`，填写提示词即可文生图。
 4. 提供一张或多张参考图时，自动切换到参考图编辑接口。支持 PNG、JPEG、WebP 输入，本地限制参考图合计不超过 100 MB。
 5. 节点的画质选项支持 `low`（默认）、`medium`、`high`、`auto`。
 
 适配依据为用户提供的生图 skill：文生图使用 `POST /v1/images/generations`（JSON），参考图编辑使用 `POST /v1/images/edits`（multipart，重复 `image[]` 字段），读取 `data[].b64_json` 作为生成图片。单次请求最多等待 10 分钟，支持用户取消，不自动重试付费生成请求。
 
-当前预设每次生成一张方图，不支持蒙版重绘、其他比例或指定其他输出编码。后续扩展应先核实 APIOpenCC 的实际接口能力。
+当前预设每次生成一张方图，不支持蒙版重绘、其他比例或指定其他输出编码。后续扩展应先核实 OpenCC 的实际接口能力。
 
 ## 视频模型
 
-1. 在「设置 → 媒体模型」添加 APIOpenCC 并填写自己的 API Key。已安装旧版媒体供应商的用户通过升级入口更新到 1.1.1。
-2. 在视频生成节点选择 `APIOpenCC / Dreamina Seedance 2.0 Fast`，客户端模型名为 `dreamina-seedance-2-0-fast-260128`。
+1. 在「设置 → 媒体模型」添加 OpenCC 并填写自己的 API Key。已安装旧版媒体供应商的用户通过升级入口更新到 1.1.2。
+2. 在视频生成节点选择 `OpenCC / Dreamina Seedance 2.0 Fast`，客户端模型名为 `dreamina-seedance-2-0-fast-260128`。
 3. 界面按提供的接口文档预设 5 秒、720p／1080p、16:9，支持文生视频和单图参考。组合参考模式提供图片、音频、视频各一个的本地预设，素材组合的实际支持情况由上游决定。
 4. 视频专属的其他参数通过 `other.metadata` 透传，例如 `seed`、`camera_fixed`、`return_last_frame`。公共时长、分辨率、比例及音频开关优先采用节点的对应字段。文档未列出完整模型能力范围，界面预设仅覆盖文档示例。
 

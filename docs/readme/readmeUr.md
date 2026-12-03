@@ -1,18 +1,8 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=header&text=Toonflow&fontSize=90&fontColor=ffffff&animation=fadeIn&fontAlignY=50" alt="Toonflow" width="100%" />
+<img src="../images/logo.png" alt="OpenCC" width="100" />
 
-<p>
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app">
-    <img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
-  </a>
-  &nbsp;|&nbsp;
-  <a href="https://gitee.com/HBAI-Ltd/Toonflow-app">
-    <img src="https://img.shields.io/badge/Gitee-C71D23?style=flat-square&logo=gitee&logoColor=white" alt="Gitee" />
-  </a>
-  &nbsp;|&nbsp;
-  <a href="https://atomgit.com/HBAI-Ltd/Toonflow-app">
-    <img src="../images/atomgitLogo.svg" alt="AtomGit" height="20" />
-  </a>
-</p>
+# OpenCC
+
+[OpenCC](https://apiopencc.com) · [API Key & models](../../apiopencc.md) · [Upstream: Toonflow](https://github.com/HBAI-Ltd/Toonflow-app)
 
 <p align="center">
   <a href="../../README.md">简体中文</a> |
@@ -42,177 +32,6 @@
 
 > 🌐 **22 زبانوں میں انٹرفیس** · [دستیاب زبانیں دیکھیں](#languages)
 
-<div align="center">
-
-<p align="center">
-  <img src="../images/logo.png" alt="Toonflow کا لوگو" width="120" height="120" />
-</p>
-
-<a href="https://git.io/typing-svg">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&size=40&duration=3000&pause=1000&color=FFFFFF&center=true&vCenter=true&width=600&lines=Toonflow;AI%20Short%20Drama%20Studio;Turn%20ideas%20into%20stories" />
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=40&duration=3000&pause=1000&color=000000&center=true&vCenter=true&width=600&lines=Toonflow;AI%20Short%20Drama%20Studio;Turn%20ideas%20into%20stories" alt="Toonflow · AI مختصر ڈرامہ اسٹوڈیو · خیالات کو کہانیوں میں ڈھالیں" width="600" />
-  </picture>
-</a>
-
-<p align="center">
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/stargazers">
-    <img src="https://img.shields.io/github/stars/HBAI-Ltd/Toonflow-app?style=for-the-badge&logo=github" alt="ستاروں کا بیج" />
-  </a>
-  <a href="../../LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="MIT License کا بیج" />
-  </a>
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/releases">
-    <img src="https://img.shields.io/github/v/release/HBAI-Ltd/Toonflow-app?style=for-the-badge" alt="ریلیز" />
-  </a>
-</p>
-<p align="center">
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/network/members">
-    <img src="https://img.shields.io/github/forks/HBAI-Ltd/Toonflow-app?style=for-the-badge&logo=github&color=orange" alt="فورکس کا بیج" />
-  </a>
-  <a href="https://atomgit.com/HBAI-Ltd/Toonflow-app">
-    <img src="https://img.shields.io/badge/AtomGit-G--Star%20No.540-FF6B35?style=for-the-badge&logo=git&logoColor=white" alt="AtomGit G-Star No.540" />
-  </a>
-  <a href="https://discord.gg/HEjKmpNpAZ">
-    <img src="https://img.shields.io/badge/Discord-Community-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" />
-  </a>
-</p>
-<p align="center">
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/issues">
-    <img src="https://img.shields.io/github/issues/HBAI-Ltd/Toonflow-app?style=for-the-badge&color=F48D73" alt="مسائل" />
-  </a>
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/graphs/contributors">
-    <img src="https://img.shields.io/github/contributors/HBAI-Ltd/Toonflow-app?style=for-the-badge&color=2088FF" alt="حصہ لینے والے" />
-  </a>
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/commits">
-    <img src="https://img.shields.io/github/last-commit/HBAI-Ltd/Toonflow-app?style=for-the-badge&color=blueviolet" alt="آخری کمیٹ" />
-  </a>
-</p>
-<p align="center">
-  <img src="https://ziadoua.github.io/m3-Markdown-Badges/badges/TypeScript/typescript2.svg" alt="TypeScript" height="28" />&nbsp;
-  <img src="https://img.shields.io/badge/Bun-1.4.5-14151A?style=for-the-badge&logo=bun&logoColor=white" alt="Bun 1.4.5" />&nbsp;
-  <img src="https://img.shields.io/badge/Vue-3-42B883?style=for-the-badge&logo=vuedotjs&logoColor=white" alt="Vue 3" />&nbsp;
-  <img src="https://img.shields.io/badge/Desktop-Electrobun-8257E5?style=for-the-badge" alt="Electrobun" />
-</p>
-
-<p align="center">
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/daily?language=HTML" alt="HBAI-Ltd/Toonflow-app | Trendshift HTML Repository Of The Day" width="250" height="55" />
-  </a>
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/daily?language=Vue" alt="HBAI-Ltd/Toonflow-app | Trendshift Vue Repository Of The Day" width="250" height="55" />
-  </a>
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/daily?language=TypeScript" alt="HBAI-Ltd/Toonflow-app | Trendshift TypeScript Repository Of The Day" width="250" height="55" />
-  </a>
-</p>
-<p align="center">
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/weekly?language=Vue" alt="HBAI-Ltd/Toonflow-app | Trendshift Vue Repository Of The Week" width="250" height="55" />
-  </a>
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/weekly?language=HTML" alt="HBAI-Ltd/Toonflow-app | Trendshift HTML Repository Of The Week" width="250" height="55" />
-  </a>
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/weekly?language=TypeScript" alt="HBAI-Ltd/Toonflow-app | Trendshift TypeScript Repository Of The Week" width="250" height="55" />
-  </a>
-</p>
-<p align="center">
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/monthly?language=HTML" alt="HBAI-Ltd/Toonflow-app | Trendshift HTML Repository Of The Month" width="250" height="55" />
-  </a>
-</p>
-
-**مختصر ڈراموں، متحرک کامکس اور ویڈیو تخلیق کے لیے اوپن سورس AI پلیٹ فارم**
-
-> 🚀 **مختصر ڈرامے بنانے کا مکمل انتظام ایک جگہ**: اسکرپٹ لکھیں، اثاثوں کا انتظام کریں اور تصاویر و ویڈیوز بنائیں؛ اپنا پورا تخلیقی کام ایک لامحدود کینوس پر ترتیب دیں۔
-
-</div>
-
-<div align="center">
-  <table>
-    <tr>
-      <td width="50%" align="center">
-        <a href="../images/gStar.png">
-          <img src="../images/gStar.png" alt="Toonflow کا AtomGit G-Star سرٹیفکیٹ نمبر 540" width="100%" />
-        </a>
-      </td>
-      <td width="50%" align="center">
-        <a href="../images/gvp.jpg">
-          <img src="../images/gvp.jpg" alt="Toonflow کا Gitee GVP سرٹیفکیٹ" width="100%" />
-        </a>
-      </td>
-    </tr>
-  </table>
-</div>
-
-<p align="center">
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/releases">ڈاؤن لوڈ</a> ·
-  <a href="https://qcn7xdsqgc4z.feishu.cn/docx/RXFqdgR2Xo0dXZxGfd0cZCGgnwf">صارف رہنما</a> ·
-  <a href="https://api.toonflow.net/console/plugIn">پلگ اِن مارکیٹ</a> ·
-  <a href="https://qcn7xdsqgc4z.feishu.cn/docx/KNBNd9naqolsy6xjAOCcEAkqnRd">ڈویلپر دستاویزات</a> ·
-  <a href="https://api.toonflow.net/">آفیشل ماڈل پلیٹ فارم</a>
-</p>
-
-<p align="center">
-  📺 <a href="https://www.bilibili.com/video/BV1hbpb6xETF">تعارفی ویڈیو</a> ·
-  <a href="https://www.bilibili.com/video/BV1z4sS6NEA3">TrumanMap پری ویز ڈیمو</a>
-</p>
-
-<p align="center">🔥 Toonflow کی بنیاد پر بنے مختصر ڈراموں نے Hongguo پر لاکھوں، کروڑوں اور 10 کروڑ سے زیادہ ویوز حاصل کیے ہیں۔ <a href="#works">کام دیکھیں</a></p>
-
-https://github.com/user-attachments/assets/56d81114-7521-454c-9ec9-972567eddda9
-
----
-
-## 1. 💛 اسپانسرز اور معاونت
-
-Toonflow کے اوپن سورس منصوبے کی معاونت کرنے والے درج ذیل شراکت داروں کا شکریہ۔
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://metaso.cn/minimax-h3/?s=toon"><img src="../images/sponsors/metaso.svg" alt="Metaso" height="28" valign="middle" /> <strong>Metaso</strong></a>
-      <br />
-      <sub>MiniMax H3 سے کم لاگت میں ویڈیو بنائیں: 768P پر صرف ¥0.09 فی سیکنڈ اور 2K پر ¥0.15 فی سیکنڈ، چینی یوآن (CNY) میں۔ اصل 2K، ہم آہنگ آڈیو اور ویڈیو، OpenAI کے ساتھ ہم آہنگ API، ‏ComfyUI اور لامحدود کینوس کی سہولت، اپنا GPU چلانے کی ضرورت کے بغیر۔ اضافی کریڈٹ اور خصوصی پیشکشوں کے لیے <a href="https://metaso.cn/minimax-h3/?s=toon">اس مخصوص لنک سے رجسٹر ہوں</a>۔ کاروباری رابطے کے لیے WeChat پر metasota12 سے بات کریں۔</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://go.apimart.ai/gh-toonflow-app"><img src="../images/sponsors/apiMart.jpg" alt="APIMart" height="28" valign="middle" /> <strong>APIMart</strong></a>
-      <br />
-      <sub>اس منصوبے کی اسپانسرشپ پر APIMart کا شکریہ! APIMart، AI سے تصاویر اور ویڈیوز بنانے کے لیے کم قیمت API پلیٹ فارم ہے۔ GPT-Image-2 کی قیمت $0.006 فی تصویر سے شروع ہوتی ہے، یعنی $1 میں 160 سے زیادہ تصاویر۔ تصاویر اور ویڈیوز کے لیے ایک ہی غیر ہم وقت API ہے: کام بھیجیں، اس کی ID حاصل کریں اور نتیجہ کال بیک کے ذریعے وصول کریں۔ ٹائم آؤٹ کے بغیر 10,000 تصاویر کے بیچ پراسیس کریں اور کوڈ بدلے بغیر ماڈل تبدیل کریں۔ صرف استعمال کے مطابق ادائیگی، کوئی ماہانہ فیس نہیں۔ شروع کرنے کے لیے <a href="https://go.apimart.ai/gh-toonflow-app">یہاں رجسٹر ہوں</a>۔</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://www.compshare.cn/video-studio?ytag=GPU_YY_YX_git_toonflow"><img src="../images/sponsors/compShare.png" alt="CompShare" height="28" valign="middle" /> <strong>CompShare</strong></a>
-      <br />
-      <sub>CompShare کم لاگت میں H3 ویڈیو جنریشن فراہم کرتا ہے، جس میں متن سے ویڈیو، پہلے اور آخری فریم کا کنٹرول اور جامع ریفرنس موڈ شامل ہیں۔ اصل 2K میں 30 سیکنڈ تک کی ویڈیوز بنائیں؛ 768P کی قیمت صرف CNY 0.08 فی سیکنڈ ہے۔ API رسائی، اداروں کے لیے بیک وقت بڑی تعداد میں درخواستیں چلانے اور خود انوائس حاصل کرنے کی سہولت بھی موجود ہے۔</sub>
-      <br /><br />
-      <sub>🎁 <a href="https://www.compshare.cn/video-studio?ytag=GPU_YY_YX_git_toonflow">اس مخصوص لنک سے رجسٹر ہوں</a> اور پلیٹ فارم آزمانے کے لیے CNY 5 کا مفت کریڈٹ حاصل کریں!</sub>
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://weimeta.cn/console/invite/accept?aff=INV202611191734123p9JeY"><img src="../images/sponsors/weimeta.svg" alt="WEIMETA AI" height="28" valign="middle" /> <strong>WEIMETA AI</strong></a>
-      <br />
-      <sub>WEIMETA AI کم خرچ AI متن، تصویر اور ویڈیو بنانے کی سروس فراہم کرتا ہے اور DeepSeek، GLM، Kimi، Seedream، Seedance، Wan اور MiniMax H3 جیسے نمایاں ماڈلز کو یکجا کرتا ہے۔ متن سے تصویر، تصویر سے تصویر، متن سے ویڈیو اور تصویر سے ویڈیو ایک متحد API کے ذریعے دستیاب ہیں تاکہ ادارے لچک کے ساتھ متعدد ماڈلز استعمال کر سکیں۔ پلیٹ فارم ادارہ جاتی سطح کی خفیہ کاری اور ملٹی ٹیننٹ علیحدگی استعمال کرتا ہے اور چین کی لیول 3 سیکیورٹی جانچ میں کامیاب ہے۔</sub>
-      <br /><br />
-      <sub>🎁 <a href="https://weimeta.cn/console/invite/accept?aff=INV202611191734123p9JeY">اس مخصوص لنک سے رجسٹر ہوں</a> اور WEIMETA AI کی ملٹی موڈل ماڈل سروسز آزمائیں۔ محدود وقت کی پیشکش: CNY 100 ری چارج پر CNY 15 اضافی۔ کاروباری رابطہ WeChat: WeiMeta_AI666</sub>
-    </td>
-  </tr>
-</table>
-
-<details>
-<summary><strong>👉 اسپانسر بنیں 👈</strong></summary>
-
-<p align="center">
-  <img src="../images/businessQr.png" alt="کاروباری رابطے کے لیے WeChat کا QR کوڈ" width="200" />
-</p>
-
-<p align="center"><sub>یہ رابطہ صرف کاروباری معاملات کے لیے ہے، تکنیکی معاونت کے لیے نہیں۔ استعمال سے متعلق سوالات کے لیے کمیونٹی گروپس میں شامل ہوں۔ نئی خصوصیات کی درخواستیں اور خرابیوں کی رپورٹ فیڈبیک فارم کے ذریعے بھیجیں۔ آپ کے تعاون کا شکریہ۔</sub></p>
-
-</details>
-
----
-
 ## 2. 🌟 نمایاں خصوصیات
 
 | صلاحیت | تفصیل |
@@ -230,7 +49,7 @@ Toonflow کے اوپن سورس منصوبے کی معاونت کرنے والے
 
 ### عام سوالات
 
-**Toonflow کیا ہے؟** AI مختصر ڈراموں، AI کامکس اور AI ویڈیوز کے لیے اوپن سورس پلیٹ فارم۔
+**OpenCC کیا ہے؟** AI مختصر ڈراموں، AI کامکس اور AI ویڈیوز کے لیے اوپن سورس پلیٹ فارم۔
 
 **کیا یہ مفت ہے؟** MIT لائسنس، خود ہوسٹ کرنا مفت؛ تھرڈ پارٹی ماڈل API پر فیس ہو سکتی ہے۔
 
@@ -257,13 +76,13 @@ Toonflow کے اوپن سورس منصوبے کی معاونت کرنے والے
 https://github.com/user-attachments/assets/bb2f7bfe-46de-44ff-b3b3-95379f9d4b20
 
 <p align="center">
-  <a href="../images/screenshots/trumanMapTimeline.webp"><img src="../images/screenshots/trumanMapTimeline.webp" alt="Toonflow · اسکرپٹ پیسٹ کریں، 3D پری ویز پائیں" width="100%" /></a>
+  <a href="../images/screenshots/trumanMapTimeline.webp"><img src="../images/screenshots/trumanMapTimeline.webp" alt="OpenCC · اسکرپٹ پیسٹ کریں، 3D پری ویز پائیں" width="100%" /></a>
 </p>
 
 <table>
   <tr>
-    <td width="50%"><a href="../images/screenshots/trumanMapShot.webp"><img src="../images/screenshots/trumanMapShot.webp" alt="Toonflow · اسکرپٹ پیسٹ کریں، 3D پری ویز پائیں" width="100%" /></a></td>
-    <td width="50%"><a href="../images/screenshots/trumanMapStreet.webp"><img src="../images/screenshots/trumanMapStreet.webp" alt="Toonflow · اسکرپٹ پیسٹ کریں، 3D پری ویز پائیں" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapShot.webp"><img src="../images/screenshots/trumanMapShot.webp" alt="OpenCC · اسکرپٹ پیسٹ کریں، 3D پری ویز پائیں" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapStreet.webp"><img src="../images/screenshots/trumanMapStreet.webp" alt="OpenCC · اسکرپٹ پیسٹ کریں، 3D پری ویز پائیں" width="100%" /></a></td>
   </tr>
 </table>
 
@@ -272,13 +91,13 @@ https://github.com/user-attachments/assets/bb2f7bfe-46de-44ff-b3b3-95379f9d4b20
 شہر کی فصیل، گلیاں، نہریں، مندر اور پہاڑ: 1,500 سے زائد اشیا۔
 
 <p align="center">
-  <a href="../images/screenshots/trumanMapTown.webp"><img src="../images/screenshots/trumanMapTown.webp" alt="Toonflow · جیانگنان کا لامتناہی آبی قصبہ" width="100%" /></a>
+  <a href="../images/screenshots/trumanMapTown.webp"><img src="../images/screenshots/trumanMapTown.webp" alt="OpenCC · جیانگنان کا لامتناہی آبی قصبہ" width="100%" /></a>
 </p>
 
 <table>
   <tr>
-    <td width="50%"><a href="../images/screenshots/trumanMapAerial.webp"><img src="../images/screenshots/trumanMapAerial.webp" alt="Toonflow · جیانگنان کا لامتناہی آبی قصبہ" width="100%" /></a></td>
-    <td width="50%"><a href="../images/screenshots/trumanMapTemple.webp"><img src="../images/screenshots/trumanMapTemple.webp" alt="Toonflow · جیانگنان کا لامتناہی آبی قصبہ" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapAerial.webp"><img src="../images/screenshots/trumanMapAerial.webp" alt="OpenCC · جیانگنان کا لامتناہی آبی قصبہ" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapTemple.webp"><img src="../images/screenshots/trumanMapTemple.webp" alt="OpenCC · جیانگنان کا لامتناہی آبی قصبہ" width="100%" /></a></td>
   </tr>
 </table>
 
@@ -286,8 +105,8 @@ https://github.com/user-attachments/assets/bb2f7bfe-46de-44ff-b3b3-95379f9d4b20
 
 <table>
   <tr>
-    <td width="50%"><a href="../images/screenshots/trumanMapSets.webp"><img src="../images/screenshots/trumanMapSets.webp" alt="Toonflow · 64 تیار سیٹ + 80,000 سے زائد اثاثے" width="100%" /></a></td>
-    <td width="50%"><a href="../images/screenshots/trumanMapAssets.webp"><img src="../images/screenshots/trumanMapAssets.webp" alt="Toonflow · 64 تیار سیٹ + 80,000 سے زائد اثاثے" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapSets.webp"><img src="../images/screenshots/trumanMapSets.webp" alt="OpenCC · 64 تیار سیٹ + 80,000 سے زائد اثاثے" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapAssets.webp"><img src="../images/screenshots/trumanMapAssets.webp" alt="OpenCC · 64 تیار سیٹ + 80,000 سے زائد اثاثے" width="100%" /></a></td>
   </tr>
 </table>
 
@@ -295,12 +114,12 @@ https://github.com/user-attachments/assets/bb2f7bfe-46de-44ff-b3b3-95379f9d4b20
 
 <table>
   <tr>
-    <td width="50%"><a href="../images/screenshots/trumanMapRain.webp"><img src="../images/screenshots/trumanMapRain.webp" alt="Toonflow · موسم، وقت اور زمین ایک کلک میں" width="100%" /></a></td>
-    <td width="50%"><a href="../images/screenshots/trumanMapBrush.webp"><img src="../images/screenshots/trumanMapBrush.webp" alt="Toonflow · موسم، وقت اور زمین ایک کلک میں" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapRain.webp"><img src="../images/screenshots/trumanMapRain.webp" alt="OpenCC · موسم، وقت اور زمین ایک کلک میں" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapBrush.webp"><img src="../images/screenshots/trumanMapBrush.webp" alt="OpenCC · موسم، وقت اور زمین ایک کلک میں" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="../images/screenshots/trumanMapWorld.webp"><img src="../images/screenshots/trumanMapWorld.webp" alt="Toonflow · موسم، وقت اور زمین ایک کلک میں" width="100%" /></a></td>
-    <td width="50%"><a href="../images/screenshots/trumanMapHome.webp"><img src="../images/screenshots/trumanMapHome.webp" alt="Toonflow · موسم، وقت اور زمین ایک کلک میں" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapWorld.webp"><img src="../images/screenshots/trumanMapWorld.webp" alt="OpenCC · موسم، وقت اور زمین ایک کلک میں" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/trumanMapHome.webp"><img src="../images/screenshots/trumanMapHome.webp" alt="OpenCC · موسم، وقت اور زمین ایک کلک میں" width="100%" /></a></td>
   </tr>
 </table>
 
@@ -312,29 +131,29 @@ https://github.com/user-attachments/assets/bb2f7bfe-46de-44ff-b3b3-95379f9d4b20
 
 <table>
   <tr>
-    <td width="50%"><a href="../images/screenshots/canvasNodeMenu.webp"><img src="../images/screenshots/canvasNodeMenu.webp" alt="Toonflow · لامحدود کینوس + AI معاون" width="100%" /></a></td>
-    <td width="50%"><a href="../images/screenshots/canvasAgent.webp"><img src="../images/screenshots/canvasAgent.webp" alt="Toonflow · لامحدود کینوس + AI معاون" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/canvasNodeMenu.webp"><img src="../images/screenshots/canvasNodeMenu.webp" alt="OpenCC · لامحدود کینوس + AI معاون" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/canvasAgent.webp"><img src="../images/screenshots/canvasAgent.webp" alt="OpenCC · لامحدود کینوس + AI معاون" width="100%" /></a></td>
   </tr>
 </table>
 
 ### نمایاں 7 | متعدد حوالوں سے ویڈیو
 
 <p align="center">
-  <a href="../images/screenshots/videoGenerationNode.webp"><img src="../images/screenshots/videoGenerationNode.webp" alt="Toonflow · متعدد حوالوں سے ویڈیو" width="100%" /></a>
+  <a href="../images/screenshots/videoGenerationNode.webp"><img src="../images/screenshots/videoGenerationNode.webp" alt="OpenCC · متعدد حوالوں سے ویڈیو" width="100%" /></a>
 </p>
 
 ### نمایاں 8 | اسکرپٹ دستاویزات اور ورک اسپیس
 
 <p align="center">
-  <a href="../images/screenshots/canvasDocument.webp"><img src="../images/screenshots/canvasDocument.webp" alt="Toonflow · اسکرپٹ دستاویزات اور ورک اسپیس" width="100%" /></a>
+  <a href="../images/screenshots/canvasDocument.webp"><img src="../images/screenshots/canvasDocument.webp" alt="OpenCC · اسکرپٹ دستاویزات اور ورک اسپیس" width="100%" /></a>
 </p>
 
 ### نمایاں 9 | ہوم اور اثاثہ لائبریری
 
 <table>
   <tr>
-    <td width="50%"><a href="../images/screenshots/home.webp"><img src="../images/screenshots/home.webp" alt="Toonflow · ہوم اور اثاثہ لائبریری" width="100%" /></a></td>
-    <td width="50%"><a href="../images/screenshots/assetLibrary.webp"><img src="../images/screenshots/assetLibrary.webp" alt="Toonflow · ہوم اور اثاثہ لائبریری" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/home.webp"><img src="../images/screenshots/home.webp" alt="OpenCC · ہوم اور اثاثہ لائبریری" width="100%" /></a></td>
+    <td width="50%"><a href="../images/screenshots/assetLibrary.webp"><img src="../images/screenshots/assetLibrary.webp" alt="OpenCC · ہوم اور اثاثہ لائبریری" width="100%" /></a></td>
   </tr>
 </table>
 
@@ -343,7 +162,7 @@ https://github.com/user-attachments/assets/bb2f7bfe-46de-44ff-b3b3-95379f9d4b20
 مزید پلگ اِن [ویب پلگ اِن مارکیٹ](https://api.toonflow.net/console/plugIn) میں۔
 
 <p align="center">
-  <a href="../images/screenshots/pluginMarket.webp"><img src="../images/screenshots/pluginMarket.webp" alt="Toonflow · پلگ اِن مارکیٹ" width="100%" /></a>
+  <a href="../images/screenshots/pluginMarket.webp"><img src="../images/screenshots/pluginMarket.webp" alt="OpenCC · پلگ اِن مارکیٹ" width="100%" /></a>
 </p>
 
 ---
@@ -354,22 +173,22 @@ https://github.com/user-attachments/assets/bb2f7bfe-46de-44ff-b3b3-95379f9d4b20
 
 | آپریٹنگ سسٹم | GitHub |
 | --- | --- |
-| Windows | [ریلیز](https://github.com/HBAI-Ltd/Toonflow-app/releases) |
-| macOS | [ریلیز](https://github.com/HBAI-Ltd/Toonflow-app/releases) |
-| Android ARM64 | [APK ڈاؤن لوڈ](https://github.com/HBAI-Ltd/Toonflow-app/releases/latest) |
+| Windows | [ریلیز](https://github.com/yenava/Toonflow-app/releases) |
+| macOS | [ریلیز](https://github.com/yenava/Toonflow-app/releases) |
+| Android ARM64 | [APK ڈاؤن لوڈ](https://github.com/yenava/Toonflow-app/releases/latest) |
 
 Android ایپ صرف ARM64 آلات کو سپورٹ کرتی ہے۔ ریلیز کے صفحے سے `toonflow-VERSION-android-arm64.apk` ڈاؤن لوڈ کرکے نصب کریں۔ اس میں مقامی Bun بیک اینڈ شامل ہے اور یہ آزادانہ طور پر چل سکتی ہے۔ ہوم صفحے پر «آلات کا اتصال» سے QR کوڈ اسکین کرکے یا معلومات درج کرکے مقامی نیٹ ورک یا انٹرنیٹ پر شیئرنگ فعال رکھنے والے کمپیوٹر یا بیک اینڈ سے بھی جڑ سکتے ہیں۔
 
 Windows انسٹالر خودکار طور پر WebView2 کا پتہ لگا کر اسے نصب کرتا ہے۔ اگر تنصیب کے فوراً بعد ایپ بند ہو جائے تو [WebView2 ڈاؤن لوڈ صفحے](https://developer.microsoft.com/microsoft-edge/webview2/) سے رن ٹائم ڈاؤن لوڈ کر کے خود نصب کریں۔
 
-macOS ‏(Apple Silicon) پر Toonflow کو Applications فولڈر میں گھسیٹ کر منتقل کریں اور براہِ راست کھولیں۔ پہلے سے ٹرمینل میں کوئی کمانڈ چلانے کی ضرورت نہیں۔ اگر macOS سیکیورٹی وارننگ دکھائے تو درج ذیل مراحل اسی ترتیب سے انجام دیں۔
+macOS ‏(Apple Silicon) پر OpenCC کو Applications فولڈر میں گھسیٹ کر منتقل کریں اور براہِ راست کھولیں۔ پہلے سے ٹرمینل میں کوئی کمانڈ چلانے کی ضرورت نہیں۔ اگر macOS سیکیورٹی وارننگ دکھائے تو درج ذیل مراحل اسی ترتیب سے انجام دیں۔
 
 <details>
-<summary><strong>اگر macOS پر Toonflow نصب یا کھولا نہ جا سکے</strong></summary>
+<summary><strong>اگر macOS پر OpenCC نصب یا کھولا نہ جا سکے</strong></summary>
 
-**1. رازداری اور سیکیورٹی کی ترتیبات میں Toonflow کو اجازت دیں**
+**1. رازداری اور سیکیورٹی کی ترتیبات میں OpenCC کو اجازت دیں**
 
-اگر یہ وارننگ آئے کہ ڈویلپر کی تصدیق نہیں ہو سکتی یا Apple ایپ میں نقصان دہ سافٹ ویئر کی جانچ نہیں کر سکتا، تو پہلے Toonflow کھولنے کی کوشش کریں۔ پھر سسٹم کی ترتیبات ← رازداری اور سیکیورٹی میں جائیں، Toonflow کو روکے جانے کا پیغام تلاش کریں، «پھر بھی کھولیں» پر کلک کریں اور ہدایت کے مطابق تصدیق کریں۔ [Apple کی آفیشل ہدایات](https://support.apple.com/zh-cn/102445) دیکھیں۔
+اگر یہ وارننگ آئے کہ ڈویلپر کی تصدیق نہیں ہو سکتی یا Apple ایپ میں نقصان دہ سافٹ ویئر کی جانچ نہیں کر سکتا، تو پہلے OpenCC کھولنے کی کوشش کریں۔ پھر سسٹم کی ترتیبات ← رازداری اور سیکیورٹی میں جائیں، OpenCC کو روکے جانے کا پیغام تلاش کریں، «پھر بھی کھولیں» پر کلک کریں اور ہدایت کے مطابق تصدیق کریں۔ [Apple کی آفیشل ہدایات](https://support.apple.com/zh-cn/102445) دیکھیں۔
 
 **2. اگر قرنطینہ کی پابندی اب بھی کھولنے سے روکے تو قرنطینہ وصف ہٹا کر دیکھیں**
 
@@ -407,7 +226,7 @@ sudo spctl --master-disable
 سورس کوڈ کلون کریں اور ریپوزٹری کے بنیادی فولڈر میں یہ کمانڈز چلائیں:
 
 ```sh
-git clone https://github.com/HBAI-Ltd/Toonflow-app.git
+git clone https://github.com/yenava/Toonflow-app.git
 cd Toonflow-app
 docker compose up -d --build
 ```
@@ -461,7 +280,7 @@ bun --version
 سورس کوڈ کلون کریں اور سروس چلائیں:
 
 ```sh
-git clone https://github.com/HBAI-Ltd/Toonflow-app.git
+git clone https://github.com/yenava/Toonflow-app.git
 cd Toonflow-app
 bun install --frozen-lockfile
 
@@ -486,94 +305,14 @@ bun run start:server
 
 ---
 
-### 4.5 کلاؤڈ پر تنصیب
-
-ہمارا شراکت دار [AI Galaxy (智星云)](https://www.ai-galaxy.com/) Toonflow کی باضابطہ طور پر مجاز تجارتی امیج، استعمال کے لیے تیار ماحول کے ساتھ فراہم کرتا ہے۔ ہدایات کے لیے [امیج کی تنصیب کی تصویری رہنمائی](https://mp.weixin.qq.com/s/lq9X1ovQ1_TKeXMOLgicKg?scene=1) دیکھیں۔
-
----
-
-## 5. 🎬 نمونہ کام
-
-<a id="works"></a>
-
-### Hongguo پر مقبول ڈرامے
-
-🔥 Toonflow کی بنیاد پر بنے مختصر ڈراموں نے Hongguo پر لاکھوں، کروڑوں اور 10 کروڑ سے زیادہ ویوز حاصل کیے ہیں۔
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/71164bdf-6abe-42d1-b38f-efd270056033" alt="Toonflow کی بنیاد پر بنا مختصر ڈراما 《悍妻进门，扶起一屋软骨头》: Hongguo پر 3.5 ارب ویوز، تمام پلیٹ فارمز پر 5 ارب" width="100%" />
-</p>
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/2f94bc21-c261-4933-903f-7c7150defb6f" alt="Toonflow کی بنیاد پر بنے، Hongguo پر لاکھوں سے 10 کروڑ سے زیادہ ویوز والے مختصر ڈراموں کے پوسٹر" width="100%" />
-</p>
-
-### اشتہاری ویڈیوز
-
-<table>
-  <tr>
-    <td width="50%"><video src="https://github.com/user-attachments/assets/fccf8b46-b8ec-46cb-9574-9273cd1ee9e4" controls width="100%"></video></td>
-    <td width="50%"><video src="https://github.com/user-attachments/assets/b345905e-601f-43be-83a5-305f97a29e44" controls width="100%"></video></td>
-  </tr>
-  <tr>
-    <td width="50%"><video src="https://github.com/user-attachments/assets/fc5880aa-6b9c-4717-af0e-e51f15c4fdc6" controls width="100%"></video></td>
-    <td width="50%"><video src="https://github.com/user-attachments/assets/0816e794-f07d-4bc3-89cd-69c67566c3a6" controls width="100%"></video></td>
-  </tr>
-</table>
-
-### مختصر ڈراما مثال
-
-https://github.com/user-attachments/assets/2d9fddac-dfdf-4640-b030-b09d7f7287e9
-
-ڈیمو ویڈیو 480p کا کمپریسڈ ورژن ہے۔
-
----
-
-## 6. 👨‍👩‍👧‍👦 WeChat کمیونٹی
-
-گروپ میں دعوت دینے والے معاون سے رابطے کے لیے QR کوڈ اسکین کریں:
-
-<img src="../images/qr.png" alt="Toonflow کمیونٹی کا QR کوڈ" height="400"/>
-
-آپ آئیکن پر کلک کر کے Discord میں بھی شامل ہو سکتے ہیں:
-
-[![ہمارے Discord میں شامل ہوں](https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/67d00cf7266d2c75571aebde_Example.svg)](https://discord.gg/HEjKmpNpAZ)
-
-یا دعوت کا لنک استعمال کریں: [https://discord.gg/HEjKmpNpAZ](https://discord.gg/HEjKmpNpAZ)
-
----
-
-## 7. 💌 ہم سے رابطہ کریں
-
-📧 ای میل: [ltlctools@outlook.com](mailto:ltlctools@outlook.com?subject=Toonflow咨询)
-
----
-
 ## 8. 📜 اوپن سورس لائسنس
 
-Toonflow، ‏[MIT License](../../LICENSE) کے تحت دستیاب ہے۔ تھرڈ پارٹی انحصاری پیکیجز اور اثاثوں پر ان کے اپنے لائسنس اور حقوقِ اشاعت کے نوٹس لاگو رہتے ہیں۔
+OpenCC، ‏[MIT License](../../LICENSE) کے تحت دستیاب ہے۔ تھرڈ پارٹی انحصاری پیکیجز اور اثاثوں پر ان کے اپنے لائسنس اور حقوقِ اشاعت کے نوٹس لاگو رہتے ہیں۔
 
-[![Toonflow کے ستاروں کی تاریخ](https://api.star-history.com/svg?repos=HBAI-Ltd/Toonflow-app&type=Date)](https://www.star-history.com/#HBAI-Ltd/Toonflow-app&Date)
+[![OpenCC کے ستاروں کی تاریخ](https://api.star-history.com/svg?repos=yenava/Toonflow-app&type=Date)](https://www.star-history.com/#yenava/Toonflow-app&Date)
 
 > **ماضی پر اطلاق نہ ہونے کی شق**: جن صارفین نے v1.0.8 سے پہلے کے ورژن AGPL-3.0 کے تحت استعمال کیے، ان پر AGPL-3.0 ہی لاگو رہے گا۔ v1.0.8 سے v1.1.8 تک کے ورژنز پر Apache-2.0 اور اس کا اضافی معاہدہ لاگو رہیں گے۔ لائسنس کی یہ تبدیلی ان صارفین پر لاگو نہیں ہوتی۔
 
 ---
 
-## 9. 🙏 اظہارِ تشکر
-
-- **شراکت دار**: 算能云، ‏Tencent Hunyuan 3D اور AI Galaxy (智星云)۔
-- **منصوبے میں حصہ لینے والے**: ہر اس شخص کا شکریہ جس نے کوڈ لکھا، دستاویزات بہتر بنائیں، پلگ اِن شیئر کیے اور مسائل کی تشخیص و حل میں مدد کی۔
-- **کمیونٹی کے صارفین**: ہر اس شخص کا شکریہ جو مسلسل رائے دیتا ہے، اپنا تخلیقی کام شیئر کرتا ہے اور منصوبے کی حمایت کرتا ہے۔
-
-仰起脸笑的像满月: ‏Codex 20x کے ذریعے ڈویلپمنٹ کے لیے کمپیوٹنگ وسائل فراہم کیے۔
-Xi'an Zhongxing Digital Intelligence Technology Co., Ltd. (西安中星数字智能科技有限公司): ‏Apple سرٹیفکیٹ سے دستخط کی سہولت فراہم کی۔
-
-<p align="center"><sub>Free code signing provided by <a href="https://signpath.io/">SignPath.io</a>, certificate by <a href="https://signpath.org/">SignPath Foundation</a>.</sub></p>
-
-<div align="center">
-
-حقوقِ اشاعت © 2026 北京爱阿科技有限公司
-
-</div>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=90&section=footer" alt="Toonflow کا فوٹر" width="100%" />
+Copyright © 2026 北京爱阿科技有限公司

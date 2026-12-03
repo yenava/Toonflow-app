@@ -5,20 +5,20 @@ function imageMime(bytes: Uint8Array) {
   if (header.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]))) return "image/png";
   if (header[0] === 255 && header[1] === 216 && header[2] === 255) return "image/jpeg";
   if (header.toString("ascii", 0, 4) === "RIFF" && header.toString("ascii", 8, 12) === "WEBP") return "image/webp";
-  throw new Error("APIOpenCC 图片须为 PNG、JPEG 或 WebP 格式");
+  throw new Error("OpenCC 图片须为 PNG、JPEG 或 WebP 格式");
 }
 
 function decodeImage(data: string) {
   const base64 = data.replace(/^data:image\/[a-z0-9.+-]+;base64,/i, "").replace(/\s/g, "");
   if (!base64 || base64.length > Math.ceil(100 * 1024 * 1024 / 3) * 4 || !/^[a-z0-9+/]+={0,2}$/i.test(base64) || base64.length % 4 === 1) {
-    throw new Error("APIOpenCC 图片 base64 无效或超过本地 100 MB 限制");
+    throw new Error("OpenCC 图片 base64 无效或超过本地 100 MB 限制");
   }
   return Buffer.from(base64, "base64");
 }
 
 function getApiKey(context: ProviderContext) {
   const apiKey = typeof context.config.apiKey === "string" ? context.config.apiKey.trim() : "";
-  if (!apiKey || apiKey.length > 8192 || /[\r\n]/.test(apiKey)) throw new Error("请在媒体模型设置中填写有效的 APIOpenCC API Key");
+  if (!apiKey || apiKey.length > 8192 || /[\r\n]/.test(apiKey)) throw new Error("请在媒体模型设置中填写有效的 OpenCC API Key");
   return apiKey;
 }
 
@@ -52,15 +52,15 @@ async function videoJson(context: ProviderContext, path: string, signal: AbortSi
   try { result = await response.json(); }
   catch {
     signal.throwIfAborted();
-    throw new Error(`APIOpenCC 视频接口返回非 JSON 响应（HTTP ${response.status}）`);
+    throw new Error(`OpenCC 视频接口返回非 JSON 响应（HTTP ${response.status}）`);
   }
   if (!response.ok || !result || typeof result !== "object" || Array.isArray(result)) {
-    throw new Error(`APIOpenCC 视频请求失败（HTTP ${response.status}）：${context.tool.errorMessage(result)}`);
+    throw new Error(`OpenCC 视频请求失败（HTTP ${response.status}）：${context.tool.errorMessage(result)}`);
   }
   const payload = result as Record<string, unknown>;
   if (payload.code !== undefined) {
     if (payload.code !== "success" || !payload.data || typeof payload.data !== "object" || Array.isArray(payload.data)) {
-      throw new Error(`APIOpenCC 视频请求失败：${context.tool.errorMessage(payload) || String(payload.code)}`);
+      throw new Error(`OpenCC 视频请求失败：${context.tool.errorMessage(payload) || String(payload.code)}`);
     }
     return payload.data as Record<string, unknown>;
   }
@@ -71,7 +71,7 @@ async function downloadVideo(context: ProviderContext, address: string, signal: 
   let url = new URL(address, "https://apiopencc.com");
   for (let redirects = 0; redirects <= 5; redirects++) {
     if (url.protocol !== "https:" || url.username || url.password) throw new Error("视频下载地址须为不含凭据的 HTTPS URL");
-    // 跨域存储重定向只使用签名 URL，API Key 仅发送到 APIOpenCC 同源。
+    // 跨域存储重定向只使用签名 URL，API Key 仅发送到 OpenCC 同源。
     const headers: Record<string, string> = {};
     if (url.origin === "https://apiopencc.com") headers.Authorization = `Bearer ${getApiKey(context)}`;
     const response = await context.tool.fetch(url, { signal, redirect: "manual", headers });
@@ -133,7 +133,7 @@ async function waitForVideo(context: ProviderContext, taskId: string): Promise<M
       });
     }
   } catch (error) {
-    throw Object.assign(new Error(`APIOpenCC 视频任务 ${taskId}：${context.tool.errorMessage(error)}`), {
+    throw Object.assign(new Error(`OpenCC 视频任务 ${taskId}：${context.tool.errorMessage(error)}`), {
       code: (error as { code?: unknown })?.code,
       name: context.signal?.aborted ? "AbortError" : "Error",
     });
@@ -142,13 +142,13 @@ async function waitForVideo(context: ProviderContext, taskId: string): Promise<M
 
 export default {
   id: "apiopencc",
-  label: "APIOpenCC",
-  version: "1.1.1",
-  readme: "使用自己的 APIOpenCC API Key。GPT Image 2 支持文生图和参考图编辑，预设 1024×1024。Seedance 2.0 Fast 支持异步视频生成与任务恢复，界面预设 5 秒、720p/1080p、16:9；参考模式每类素材最多一个为本地预设，实际组合以模型能力为准。视频其他上游参数可通过 metadata 透传。",
+  label: "OpenCC",
+  version: "1.1.2",
+  readme: "使用自己的 OpenCC API Key。GPT Image 2 支持文生图和参考图编辑，预设 1024×1024。Seedance 2.0 Fast 支持异步视频生成与任务恢复，界面预设 5 秒、720p/1080p、16:9；参考模式每类素材最多一个为本地预设，实际组合以模型能力为准。视频其他上游参数可通过 metadata 透传。",
   rules: [{
     type: "input", field: "apiKey", title: "API Key", value: "",
     props: { type: "password", showPassword: true, autocomplete: "off" },
-    validate: [{ required: true, message: "请填写 APIOpenCC API Key", trigger: "blur" }],
+    validate: [{ required: true, message: "请填写 OpenCC API Key", trigger: "blur" }],
   }],
   models: [{
     id: "gpt-image-2",
@@ -177,14 +177,14 @@ export default {
   async generateImage(request) {
     const apiKey = getApiKey(this);
     if (!request.model.trim() || !request.prompt.trim()) throw new Error("请选择图像模型并填写提示词");
-    if (request.mask) throw new Error("APIOpenCC 当前适配暂不支持蒙版，请使用参考图编辑");
-    if (request.n !== undefined && request.n !== 1) throw new Error("APIOpenCC 当前适配每次仅生成一张图片");
-    if (request.outputFormat && request.outputFormat !== "png") throw new Error("APIOpenCC 当前适配不支持指定其他输出编码");
+    if (request.mask) throw new Error("OpenCC 当前适配暂不支持蒙版，请使用参考图编辑");
+    if (request.n !== undefined && request.n !== 1) throw new Error("OpenCC 当前适配每次仅生成一张图片");
+    if (request.outputFormat && request.outputFormat !== "png") throw new Error("OpenCC 当前适配不支持指定其他输出编码");
     if (request.size && !["1024x1024", "1K"].includes(request.size) || request.ratio && request.ratio !== "1:1") {
-      throw new Error("APIOpenCC 当前预设仅支持 1024×1024、1:1，请重新选择尺寸和比例");
+      throw new Error("OpenCC 当前预设仅支持 1024×1024、1:1，请重新选择尺寸和比例");
     }
     const quality = request.quality ?? request.other?.quality ?? "low";
-    if (typeof quality !== "string" || !["low", "medium", "high", "auto"].includes(quality)) throw new Error("APIOpenCC 画质须为 low、medium、high 或 auto");
+    if (typeof quality !== "string" || !["low", "medium", "high", "auto"].includes(quality)) throw new Error("OpenCC 画质须为 low、medium、high 或 auto");
     const signal = AbortSignal.any([AbortSignal.timeout(600000), ...(this.signal ? [this.signal] : [])]);
     signal.throwIfAborted();
     const fields = { model: request.model, prompt: request.prompt, size: "1024x1024", quality, response_format: "b64_json" };
@@ -194,7 +194,7 @@ export default {
     if (images.length) {
       // ACT: 供应商 VM 没有 FormData，使用 Blob 构造标准 multipart，文件名不使用外部输入。
       const boundary = `apiopencc${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`;
-      const parts: (string | Uint8Array)[] = Object.entries(fields).map(([name, value]) =>
+      const parts: (string | Uint8Array<ArrayBuffer>)[] = Object.entries(fields).map(([name, value]) =>
         `--${boundary}\r\nContent-Disposition: form-data; name="${name}"\r\n\r\n${value}\r\n`);
       let totalBytes = 0;
       for (const [index, image] of images.entries()) {
@@ -203,7 +203,7 @@ export default {
         if (image.type === "url") {
           const url = new URL(image.url);
           if (!["https:", "http:"].includes(url.protocol) || url.username || url.password) throw new Error("参考图须使用不含凭据的 HTTP/HTTPS URL");
-          // 参考图下载不能携带 APIOpenCC 的凭据。
+          // 参考图下载不能携带 OpenCC 的凭据。
           const response = await this.tool.fetch(url, { signal });
           if (!response.ok) throw new Error(`读取参考图失败：HTTP ${response.status}`);
           bytes = new Uint8Array(await response.arrayBuffer());
@@ -213,7 +213,7 @@ export default {
         if ((totalBytes += bytes.byteLength) > 100 * 1024 * 1024) throw new Error("参考图总大小超过本地 100 MB 限制");
         const mimeType = imageMime(bytes);
         const extension = mimeType === "image/jpeg" ? "jpg" : mimeType.slice(6);
-        parts.push(`--${boundary}\r\nContent-Disposition: form-data; name="image[]"; filename="reference${index + 1}.${extension}"\r\nContent-Type: ${mimeType}\r\n\r\n`, bytes, "\r\n");
+        parts.push(`--${boundary}\r\nContent-Disposition: form-data; name="image[]"; filename="reference${index + 1}.${extension}"\r\nContent-Type: ${mimeType}\r\n\r\n`, new Uint8Array(bytes), "\r\n");
       }
       parts.push(`--${boundary}--\r\n`);
       body = new Blob(parts);
@@ -227,15 +227,15 @@ export default {
     try { result = await response.json(); }
     catch {
       signal.throwIfAborted();
-      throw new Error(`APIOpenCC 返回非 JSON 响应：HTTP ${response.status}`);
+      throw new Error(`OpenCC 返回非 JSON 响应：HTTP ${response.status}`);
     }
     if (!response.ok || !result || typeof result !== "object" || "error" in result) {
-      throw new Error(`APIOpenCC 生图失败（HTTP ${response.status}）：${this.tool.errorMessage(result) || "请检查 API Key、额度及模型权限"}`);
+      throw new Error(`OpenCC 生图失败（HTTP ${response.status}）：${this.tool.errorMessage(result) || "请检查 API Key、额度及模型权限"}`);
     }
     const data = "data" in result ? result.data : undefined;
-    if (!Array.isArray(data) || data.length !== 1) throw new Error("APIOpenCC 未返回一张有效图片");
+    if (!Array.isArray(data) || data.length !== 1) throw new Error("OpenCC 未返回一张有效图片");
     const item: unknown = data[0];
-    if (!item || typeof item !== "object" || !("b64_json" in item) || typeof item.b64_json !== "string") throw new Error("APIOpenCC 响应缺少 data[].b64_json");
+    if (!item || typeof item !== "object" || !("b64_json" in item) || typeof item.b64_json !== "string") throw new Error("OpenCC 响应缺少 data[].b64_json");
     const bytes = decodeImage(item.b64_json);
     return [{ mediaType: "image", type: "base64", data: bytes.toString("base64"), mimeType: imageMime(bytes) }];
   },
@@ -268,14 +268,14 @@ export default {
       ...(!content.length && images.length ? { images } : {}),
     });
     const taskId = result.task_id ?? result.id;
-    if (typeof taskId !== "string" || !/^[a-zA-Z0-9_-]{1,256}$/.test(taskId)) throw new Error(`APIOpenCC 未返回有效视频任务 ID：${this.tool.errorMessage(result)}`);
+    if (typeof taskId !== "string" || !/^[a-zA-Z0-9_-]{1,256}$/.test(taskId)) throw new Error(`OpenCC 未返回有效视频任务 ID：${this.tool.errorMessage(result)}`);
     try { await this.saveTaskData?.({ kind: "apiopenccVideo", taskId }); }
-    catch (error) { throw new Error(`APIOpenCC 视频任务 ${taskId} 已提交，保存恢复信息失败：${this.tool.errorMessage(error)}`); }
+    catch (error) { throw new Error(`OpenCC 视频任务 ${taskId} 已提交，保存恢复信息失败：${this.tool.errorMessage(error)}`); }
     return waitForVideo(this, taskId);
   },
   async resumeTask(data) {
     getApiKey(this);
-    if (data.kind !== "apiopenccVideo" || typeof data.taskId !== "string" || !/^[a-zA-Z0-9_-]{1,256}$/.test(data.taskId)) throw new Error("APIOpenCC 视频恢复信息无效");
+    if (data.kind !== "apiopenccVideo" || typeof data.taskId !== "string" || !/^[a-zA-Z0-9_-]{1,256}$/.test(data.taskId)) throw new Error("OpenCC 视频恢复信息无效");
     return waitForVideo(this, data.taskId);
   },
 } satisfies ProviderDefinition;

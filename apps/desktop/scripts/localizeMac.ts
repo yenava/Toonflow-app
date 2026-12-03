@@ -19,6 +19,7 @@ if (process.env.ELECTROBUN_OS === "macos") {
   if (!bundleName) throw new Error(`无法读取应用名称：${plistPath}`);
 
   for (const [key, value] of [
+    ["CFBundleDisplayName", "<string>OpenCC</string>"],
     ["CFBundleDevelopmentRegion", "<string>zh-Hans</string>"],
     ["CFBundleLocalizations", "<array><string>zh-Hans</string></array>"],
     ["NSMicrophoneUsageDescription", "<string>用于语音输入和显示麦克风音量。</string>"],
@@ -36,6 +37,6 @@ if (process.env.ELECTROBUN_OS === "macos") {
   const resourceDir = join(bundlePath, "Contents", "Resources", "zh-Hans.lproj");
   mkdirSync(resourceDir, { recursive: true });
   writeFileSync(join(resourceDir, "InfoPlist.strings"),
-    `CFBundleName = ${JSON.stringify(bundleName)};\nCFBundleDisplayName = ${JSON.stringify(bundleName)};\n`);
+    `CFBundleName = ${JSON.stringify(bundleName)};\nCFBundleDisplayName = "OpenCC";\n`);
   console.log(`已设置 macOS 简体中文本地化：${bundlePath}`);
 }

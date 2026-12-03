@@ -1,9 +1,9 @@
 <template>
   <div class="providerList">
     <div class="itemList">
-      <apiopenccProviderCard scope="media" :installed="!!apiopenccProvider" :disabled="busy || !!apiopenccProvider?.loadError" @configure="apiopenccProvider ? editProvider(apiopenccProvider) : openAdd()" />
-      <el-card v-for="item in visibleProviders" :key="item.fileName" class="providerItem" shadow="never">
-        <div class="providerHeader">
+      <apiopenccProviderCard v-if="!apiopenccProvider" scope="media" :disabled="busy" @configure="configureOfficial()" />
+      <component :is="item.id === 'apiopencc' ? apiopenccProviderCard : ElCard" v-for="item in visibleProviders" :key="item.fileName" class="providerItem" shadow="never" v-bind="item.id === 'apiopencc' ? { scope: 'media', disabled: busy || !!item.loadError } : {}" @configure="editProvider(item)">
+        <div v-if="item.id !== 'apiopencc'" class="providerHeader">
           <div v-if="item.icon" class="providerMark" aria-hidden="true">
             <img class="providerLogo" :src="item.icon" alt="" />
           </div>
@@ -27,19 +27,19 @@
               <template #reference><el-button text type="warning" :icon="IconArrowUp" :loading="upgradingFile === item.fileName" :disabled="busy || !item.revision">升级</el-button></template>
             </el-popconfirm>
             <el-button v-if="item.modelsUrl" text :icon="IconDownload" :loading="fetchingFile === item.fileName" :disabled="busy || !!item.loadError || !item.revision" @click="fetchModels(item)">获取模型</el-button>
-            <el-button text :icon="IconEdit" :disabled="busy || !!item.loadError" @click="editProvider(item)">编辑模型</el-button>
+            <el-button v-if="item.id !== 'apiopencc'" text :icon="IconEdit" :disabled="busy || !!item.loadError" @click="editProvider(item)">编辑模型</el-button>
             <el-button text :icon="IconCode" :disabled="busy || !item.revision" @click="editProviderCode(item)">编辑代码</el-button>
             <el-popconfirm title="确定删除此供应商及其模型？" confirmButtonText="删除" cancelButtonText="取消" @confirm="deleteProvider(item)">
               <template #reference><el-button text type="danger" :icon="IconTrash" :loading="deletingFile === item.fileName" :disabled="busy || !item.revision">删除</el-button></template>
             </el-popconfirm>
           </el-space>
         </div>
-      </el-card>
+      </component>
     </div>
     <div class="providerActions">
       <el-button class="addButton" :icon="IconPlus" @click="openAdd">添加供应商</el-button>
     </div>
-    <component :is="mediaProviderDialog" v-model="providerDialogVisible" :provider="editingSourceProvider" @added="saveProviderItem" @saved="saveProviderItem" />
+    <component :is="mediaProviderDialog" v-model="providerDialogVisible" :provider="editingSourceProvider" :official="official" @added="saveProviderItem" @saved="saveProviderItem" />
     <component :is="editProviderDialog" v-model="editorVisible" :provider="editingProvider" @saved="saveProviderItem" />
   </div>
 </template>
@@ -48,7 +48,7 @@
 import { translate } from "@toonflow/i18n/vue";
 import axios from "axios";
 import { computed, defineAsyncComponent, onMounted, onBeforeUnmount, ref, shallowRef, type Component } from "vue";
-import { ElMessage } from "element-plus";
+import { ElCard, ElMessage } from "element-plus";
 import { IconPlus, IconEdit, IconTrash, IconDownload, IconCode, IconArrowUp } from "@tabler/icons-vue";
 import type { MediaProvider } from "@toonflow/provider-web/types";
 import { saveSettings } from "@/stores/settings";
@@ -64,7 +64,7 @@ const mediaProviderDialog = shallowRef<Component>();
 const editProviderDialog = shallowRef<Component>();
 const providers = ref<MediaProvider[]>([]);
 const apiopenccProvider = computed(() => providers.value.find(item => item.id === "apiopencc"));
-const visibleProviders = computed(() => providers.value.filter(item => item.id !== "toonflow"));
+const visibleProviders = computed(() => providers.value.filter(item => item.id !== "toonflow").sort((left, right) => Number(right.id === "apiopencc") - Number(left.id === "apiopencc")));
 const providerDialogVisible = ref(false);
 const editorVisible = ref(false);
 const editingProvider = ref<MediaProvider>();
@@ -97,7 +97,14 @@ async function loadProviders() {
   }
 }
 
+const official = ref(false);
+function configureOfficial() {
+  openAdd();
+  official.value = true;
+}
+
 function openAdd() {
+  official.value = false;
   mediaProviderDialog.value ??= defineAsyncComponent(() => import("./addCustomProviderDialog.vue"));
   editingSourceProvider.value = undefined;
   providerDialogVisible.value = true;

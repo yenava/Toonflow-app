@@ -2,7 +2,7 @@
   <el-dialog
     v-model="visible"
     class="providerDialog"
-    :title="provider ? `编辑供应商代码：${provider.label}` : '添加媒体供应商'"
+    :title="official ? '配置 OpenCC API Key' : provider ? `编辑供应商代码：${provider.label}` : '添加媒体供应商'"
     :width="provider ? 'min(760px, calc(100vw - 32px))' : 'min(960px, calc(100vw - 32px))'"
     alignCenter
     appendToBody
@@ -10,12 +10,12 @@
     :closeOnClickModal="false"
     :closeOnPressEscape="!saving"
     :showClose="!saving">
-    <el-tabs v-if="!provider" v-model="mode" class="providerTabs">
+    <el-tabs v-if="!provider && !official" v-model="mode" class="providerTabs">
       <el-tab-pane label="内置供应商" name="builtin" :disabled="navigationDisabled" />
       <el-tab-pane label="自定义供应商" name="custom" :disabled="navigationDisabled" />
     </el-tabs>
-    <div class="providerLayout" :class="{ providerEditing: !!provider || mode === 'custom' }">
-      <aside v-if="!provider && mode === 'builtin'" class="providerSidebar" aria-label="选择厂商">
+    <div class="providerLayout" :class="{ providerEditing: official || !!provider || mode === 'custom' }">
+      <aside v-if="!official && !provider && mode === 'builtin'" class="providerSidebar" aria-label="选择厂商">
         <button
           v-for="item in vendors"
           :key="item.id"
@@ -134,7 +134,7 @@ import { writeClipboardText } from "@/lib/clipboard";
 import { actualPlatform } from "@/lib/platform";
 import { withTerminalConfirm } from "@/lib/pluginInstallConfirmation";
 
-const { provider } = defineProps<{ provider?: MediaProvider }>();
+const { provider, official } = defineProps<{ provider?: MediaProvider; official?: boolean }>();
 const visible = defineModel<boolean>({ default: false });
 const mode = ref<"builtin" | "custom">("builtin");
 const emit = defineEmits<{ added: [provider: MediaProvider]; saved: [provider: MediaProvider] }>();

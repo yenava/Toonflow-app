@@ -5,7 +5,7 @@
       <div v-if="!multiTenantEnabled && view !== 'welcome'" class="providerContent">
         <header class="providerHeader">
           <el-button text :icon="IconArrowLeft" :disabled="saving" @click="view = 'welcome'">返回</el-button>
-          <h1 id="welcomeTitle">配置第三方模型</h1>
+          <h1 id="welcomeTitle">配置模型</h1>
         </header>
         <div class="providerBody">
           <languageModel />
@@ -20,14 +20,14 @@
       </div>
       <div v-else class="welcomeContent">
         <h1 id="welcomeTitle">快速开始</h1>
-        <p class="description">登录 Toonflow 即可免配置快速开始，直接开启创作。</p>
-        <accountPanel v-if="!loggedIn" class="accountContent" @loggedIn="startWithAccount" />
-        <el-button v-else class="startButton" type="primary" :loading="saving" @click="completeSetup">开始使用</el-button>
+        <p v-if="!multiTenantEnabled" class="description">填写自己的 OpenCC API Key，即可使用官方模型开始创作。</p>
+        <accountPanel v-if="multiTenantEnabled && !loggedIn" class="accountContent" @loggedIn="startWithAccount" />
+        <el-button v-else-if="multiTenantEnabled" class="startButton" type="primary" :loading="saving" @click="completeSetup">开始使用</el-button>
         <div class="secondaryActions">
           <template v-if="!multiTenantEnabled">
-            <el-button class="secondaryButton" round :disabled="saving" @click="view = 'custom'">
+            <el-button class="secondaryButton" type="primary" round :disabled="saving" @click="view = 'custom'">
               <icon-key class="buttonIcon" />
-              配置第三方模型
+              配置模型
             </el-button>
             <span class="separator">或</span>
           </template>
@@ -37,14 +37,14 @@
 
       <footer class="pageFooter">
         <el-button class="deviceLink" size="small" :icon="IconDevices" @click="mobileConnectVisible = true">{{ mobileConnectionLabel }}</el-button>
-        <p>© {{ new Date().getFullYear() }} Toonflow · 保留所有权利。</p>
+        <p>© {{ new Date().getFullYear() }} OpenCC · 保留所有权利。</p>
       </footer>
     </section>
     <div class="artPanel" aria-hidden="true">
       <bg class="artBg" />
       <div class="artBrand">
         <span class="artLogo" v-html="logoSvg" />
-        <span class="artName">Toonflow</span>
+        <span class="artName">OpenCC</span>
       </div>
     </div>
     <mobileConnect v-model="mobileConnectVisible" />
