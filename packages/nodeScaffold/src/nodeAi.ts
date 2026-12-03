@@ -158,6 +158,13 @@ const mediaTasksHost = globalThis as typeof globalThis & { [mediaTasksKey]?: Ret
 // ACT: 图片、视频等独立 UMD 共用短轮询；每批最多 100 项，不按节点占用长连接。
 const mediaTasks = mediaTasksHost[mediaTasksKey] ??= createMediaTasks();
 
+function getMediaTaskStatuses(directory: string, taskIds: string[], signal: AbortSignal, resume = false) {
+  return fetch("/api/ai/media/tasks/status", {
+    method: "POST", headers: { "Content-Type": "application/json", "x-toonflow-workspace": "1" },
+    body: JSON.stringify({ directory, taskIds, ...(resume ? { resume: true } : {}) }), signal,
+  }).then(readResult<NodeMediaTaskStatus[]>);
+}
+
 function createMediaTasks() {
   const pending = new Map<string, PendingMediaTask>();
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -180,10 +187,7 @@ function createMediaTasks() {
           if (!batch.length) continue;
           const waitingTasks = new Map(batch.map(id => [id, pending.get(id)]));
           try {
-            const results = await fetch("/api/ai/media/tasks/status", {
-              method: "POST", headers: { "Content-Type": "application/json", "x-toonflow-workspace": "1" },
-              body: JSON.stringify({ directory, taskIds: batch, ...(resume ? { resume: true } : {}) }), signal: AbortSignal.timeout(10000),
-            }).then(readResult<NodeMediaTaskStatus[]>);
+            const results = await getMediaTaskStatuses(directory, batch, AbortSignal.timeout(10000), resume);
             const byId = new Map(results.map(result => [result.taskId, result]));
             for (const id of batch) {
               const task = pending.get(id);
@@ -456,6 +460,11 @@ export function useNodeAi(options: { onModelsChanged?: () => unknown } = {}) {
     return mediaTasks.wait(directory, taskId, requestSignal(signal), options, true);
   }
 
+  function getMediaTaskStatus(directory: string, taskId: string, signal?: AbortSignal) {
+    return getMediaTaskStatuses(directory, [taskId], AbortSignal.any([requestSignal(signal), AbortSignal.timeout(10000)]))
+      .then(items => items.find(item => item.taskId === taskId));
+  }
+
   async function cancelMedia(directory: string, taskId: string) {
     await fetch("/api/ai/media/tasks/cancel", {
       method: "POST", headers: { "Content-Type": "application/json", "x-toonflow-workspace": "1" },
@@ -520,5 +529,5 @@ export function useNodeAi(options: { onModelsChanged?: () => unknown } = {}) {
     return { text, ...(reasoning ? { reasoning } : {}) };
   }
 
-  return { getModels, getMediaModels, getMediaPrice, generateImage, generateVideo, generateAudio, resumeMedia, cancelMedia, generate };
+  return { getModels, getMediaModels, getMediaPrice, getMediaTaskStatus, generateImage, generateVideo, generateAudio, resumeMedia, cancelMedia, generate };
 }

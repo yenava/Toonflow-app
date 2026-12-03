@@ -339,13 +339,34 @@ export function useNodeGeneration(outputs: Readonly<Ref<NodeOutputs>>, cancel: (
     attemptedTaskId = task.taskId;
     void resume().catch(error => { if (!lifetime.signal.aborted) showNodeError(error, "生成任务恢复失败"); });
   }, { immediate: true, flush: "post" });
+  watch(() => {
+    const context = getPersistence?.();
+    return context && !generating.value && !savedData.value.generationError
+      ? savedTasks().find(task => task.state === "failed" && ownsTask(task, context)) : undefined;
+  }, (task, _previous, onCleanup) => {
+    if (!task || !options) return;
+    const controller = new AbortController();
+    onCleanup(() => controller.abort());
+    void options.ai.getMediaTaskStatus(task.directory, task.taskId, controller.signal).then(async result => {
+      const context = getPersistence?.();
+      if (controller.signal.aborted || lifetime.signal.aborted || findNode(id) !== node || generating.value
+        || context?.directory !== task.directory
+        || !savedTasks().includes(task) || task.state !== "failed" || savedData.value.generationError
+        || result?.state !== "failed" || !result.result?.message
+        || result.nodeId !== id || result.canvasPath !== task.canvasPath) return;
+      savedData.value.generationError = result.result.message;
+      await context.save().catch(error => showNodeError(error, "保存生成错误失败"));
+    }).catch(error => {
+      if (!controller.signal.aborted && !lifetime.signal.aborted) showNodeError(error, "读取生成错误失败");
+    });
+  }, { immediate: true, flush: "post" });
   watch(outputs, () => {
     // 保留用户替换或编辑的输出；未决任务仍须复查完成，不能借此重新提交。
     if (!generating.value && needsRecovery()) for (const task of savedTasks()) task.applied = true;
   }, { deep: true, flush: "sync" });
   onScopeDispose(() => lifetime.abort());
 
-  const generationError = computed(() => savedData.value.generationError
-    || (!generating.value && savedTasks().some(task => task.state === "failed") ? "生成失败，请重试" : ""));
-  return { generating, running, costBlocked, pendingRecovery, cancelling, error: generationError, run, generate, generateBatch, resume, cancel: cancelGeneration };
+  const generationError = computed(() => savedData.value.generationError || "");
+  const failed = computed(() => !!generationError.value || savedTasks().some(task => task.state === "failed"));
+  return { generating, running, costBlocked, pendingRecovery, cancelling, failed, error: generationError, run, generate, generateBatch, resume, cancel: cancelGeneration };
 }

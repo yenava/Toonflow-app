@@ -1,5 +1,6 @@
 {
-  "生成失败，请重试": "Generation failed. Please retry.",
+  "保存生成错误失败": "Failed to save generation error",
+  "读取生成错误失败": "Failed to read generation error",
   "拖动调整顺序": "Drag to reorder",
   "{0} · {1} · 1张": "{0} · {1} · 1 image",
   "{0}历史记录": "{0} history",

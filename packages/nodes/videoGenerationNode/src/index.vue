@@ -43,13 +43,13 @@
         :label="previewMode === 'clip' ? '重拍选区预览' : '视频预览'"
         @ready="value => value && startPreview()"
         @loadedmetadata="resizeVideo" />
-      <div v-else-if="!generationError" class="videoEmpty" role="img" aria-label="暂无生成视频">
+      <div v-else-if="!generationFailed" class="videoEmpty" role="img" aria-label="暂无生成视频">
         <icon-camera-ai :size="48" stroke="1.25" aria-hidden="true" />
       </div>
-      <div v-if="generationError && !generating" class="generationError nodrag nopan nowheel" role="alert" @pointerdown.stop @mousedown.stop @dblclick.stop @keydown.stop>
+      <div v-if="generationFailed && !generating" class="generationError nodrag nopan nowheel" role="alert" @pointerdown.stop @mousedown.stop @dblclick.stop @keydown.stop>
         <icon-alert-circle :size="20" aria-hidden="true" />
         <strong>视频生成失败</strong>
-        <div class="errorDetail">{{ generationError }}</div>
+        <el-button v-if="generationError" link @click.stop="errorDetailsVisible = true">查看错误详情</el-button>
         <el-button :icon="IconRefresh" :disabled="generationDisabled" @click.stop="startGeneration().catch(error => showNodeError(error, '视频生成失败'))">点击重试</el-button>
       </div>
     </mediaNodePreview>
@@ -138,6 +138,9 @@
       </el-card>
     </template>
   </nodeSkeleton>
+  <el-dialog v-model="errorDetailsVisible" title="查看错误详情" width="min(640px, calc(100vw - 32px))" alignCenter appendToBody destroyOnClose>
+    <div class="errorMessage nodrag nopan nowheel" tabindex="0" @pointerdown.stop @mousedown.stop @dblclick.stop @keydown.stop>{{ generationError }}</div>
+  </el-dialog>
   <video v-if="sourceUrl" :key="sourceUrl" hidden preload="metadata" :src="sourceUrl" @loadedmetadata="readSourceDuration" />
   <videoActions ref="actions" :file="outputFile" :src="previewUrl" :disabled="generating || deleting || uploading" />
 </template>
@@ -145,7 +148,7 @@
 <script setup lang="ts">
 import mediaNodePreview from "@toonflow/node-shared/mediaNodePreview";
 import { computed, nextTick, onMounted, onScopeDispose, ref, shallowRef, watch } from "vue";
-import { ElButton, ElCard, ElOption, ElOptionGroup, ElDropdown, ElDropdownMenu, ElDropdownItem } from "element-plus";
+import { ElButton, ElCard, ElDialog, ElOption, ElOptionGroup, ElDropdown, ElDropdownMenu, ElDropdownItem } from "element-plus";
 import { IconCameraAi, IconAlertCircle, IconRefresh, IconSparkles, IconArrowUp, IconPlayerStop, IconPlayerPlay, IconPlayerPause, IconTrash, IconTransfer, IconMusic, IconLayersSubtract, IconScissors, IconMovie, IconPhotoScan, IconPlayerSkipBack, IconPlayerSkipForward } from "@tabler/icons-vue";
 import { findNodeModel, getNodeModelIdentity, getNodeModelKey, nodeSkeleton, nodeTools, useNode, useNodeModelMemory, useNodeModelSelection, z, type NodeMediaModel, type NodeMediaResult, type NodeVideoRequest, type NodeHandle } from "@toonflow/nodes-scaffold/runtime";
 import { groupNodeModels } from "@toonflow/node-shared/groupNodeModels";
@@ -548,7 +551,8 @@ const generationState = useNodeGeneration(outputs, () => generationController?.a
     return clips.every(clip => typeof clip?.source === "string") ? applyRetake(results, clips as RetakeRecovery[], signal) : Promise.resolve(results[0] ?? []);
   },
 });
-const { generating, running, costBlocked, pendingRecovery, cancelling, error: generationError } = generationState;
+const { generating, running, costBlocked, pendingRecovery, cancelling, failed: generationFailed, error: generationError } = generationState;
+const errorDetailsVisible = ref(false);
 const generationDisabled = computed(() => costBlocked.value || actions.value?.processing || cancelling.value || deleting.value || uploading.value
   || (!generating.value && !pendingRecovery.value && (!selectedModel.value || (data.value.retake ? !retakeReady.value : !generationPrompt.value))));
 // 重拍从点击开始到拼接完成都遮罩节点并说明当前阶段；遮罩时底部面板隐藏，改由标题栏停止。
@@ -951,24 +955,20 @@ nodeTools.register({
     color: var(--el-color-danger);
     text-align: center;
 
-    > :not(.errorDetail) {
+    > * {
       flex-shrink: 0;
-    }
-
-    .errorDetail {
-      min-height: 0;
-      max-width: 100%;
-      max-height: 72px;
-      overflow: auto;
-      overflow-wrap: anywhere;
-      white-space: pre-wrap;
-      color: var(--el-text-color-secondary);
-      font-size: 12px;
-      line-height: 1.5;
-      user-select: text;
     }
   }
 
+}
+
+.errorMessage {
+  max-height: 60vh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  line-height: 1.6;
+  user-select: text;
 }
 
 .promptCard {
