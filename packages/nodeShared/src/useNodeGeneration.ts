@@ -44,7 +44,7 @@ export function useNodeGeneration(outputs: Readonly<Ref<NodeOutputs>>, cancel: (
   const getPersistence = useNodePersistence();
   const confirmMediaCost = inject<ConfirmMediaCost | undefined>("confirmMediaCost", undefined);
   // ACT: 单任务仍保存为对象；批量任务（如多段重拍）保存为数组，整批一起成功、失败或取消。
-  const savedData = computed(() => node.data as { mediaTask?: NodeGenerationTask | NodeGenerationTask[] });
+  const savedData = computed(() => node.data as { mediaTask?: NodeGenerationTask | NodeGenerationTask[]; generationError?: string });
   const savedTasks = () => [savedData.value.mediaTask ?? []].flat();
   const lifetime = new AbortController();
   const costCancelled = Symbol();
@@ -102,7 +102,7 @@ export function useNodeGeneration(outputs: Readonly<Ref<NodeOutputs>>, cancel: (
   async function release() {
     const tasks = savedTasks().filter(isPending);
     const context = getPersistence?.();
-    if (!options || !tasks.length || !context || lifetime.signal.aborted || findNode(id) !== node) return;
+    if (!options || !context || lifetime.signal.aborted || findNode(id) !== node) return;
     for (const task of tasks) {
       task.state = "failed";
       task.resumable = false;
@@ -189,6 +189,7 @@ export function useNodeGeneration(outputs: Readonly<Ref<NodeOutputs>>, cancel: (
       mediaType, providerId: request.providerId, modelId: request.modelId, state: "submitting",
       ...(recoveries[index] === undefined ? {} : { recoveryData: recoveries[index] }),
     }));
+    delete savedData.value.generationError;
     savedData.value.mediaTask = created.length === 1 ? created[0] : created;
     const tasks = savedTasks();
     if (execution) execution.taskId = tasks[0]!.taskId;
@@ -245,6 +246,7 @@ export function useNodeGeneration(outputs: Readonly<Ref<NodeOutputs>>, cancel: (
     error.value = "";
     try {
       await action(active.context);
+      delete savedData.value.generationError;
       await finish(AbortSignal.any([lifetime.signal, active.controller.signal]));
       status.value = "succeeded";
     } catch (failure) {
@@ -252,11 +254,14 @@ export function useNodeGeneration(outputs: Readonly<Ref<NodeOutputs>>, cancel: (
         status.value = "idle";
         return;
       }
-      if (active.taskId && active.taskId === savedTasks()[0]?.taskId) await release();
-      status.value = "failed";
       const message = (failure as { response?: { data?: { message?: string } } })?.response?.data?.message;
       error.value = failure instanceof Error && failure.name === "AbortError" ? "生成已取消"
         : message || (failure instanceof Error ? failure.message : "生成失败");
+      if (!lifetime.signal.aborted && findNode(id) === node) {
+        savedData.value.generationError = failure instanceof Error && failure.name === "AbortError" ? undefined : error.value;
+      }
+      if (active.taskId && active.taskId === savedTasks()[0]?.taskId) await release();
+      status.value = "failed";
       throw failure;
     } finally {
       if (execution === active) execution = undefined;
@@ -340,5 +345,7 @@ export function useNodeGeneration(outputs: Readonly<Ref<NodeOutputs>>, cancel: (
   }, { deep: true, flush: "sync" });
   onScopeDispose(() => lifetime.abort());
 
-  return { generating, running, costBlocked, pendingRecovery, cancelling, run, generate, generateBatch, resume, cancel: cancelGeneration };
+  const generationError = computed(() => savedData.value.generationError
+    || (!generating.value && savedTasks().some(task => task.state === "failed") ? "生成失败，请重试" : ""));
+  return { generating, running, costBlocked, pendingRecovery, cancelling, error: generationError, run, generate, generateBatch, resume, cancel: cancelGeneration };
 }

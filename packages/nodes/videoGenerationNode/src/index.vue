@@ -43,8 +43,14 @@
         :label="previewMode === 'clip' ? '重拍选区预览' : '视频预览'"
         @ready="value => value && startPreview()"
         @loadedmetadata="resizeVideo" />
-      <div v-else class="videoEmpty" role="img" aria-label="暂无生成视频">
+      <div v-else-if="!generationError" class="videoEmpty" role="img" aria-label="暂无生成视频">
         <icon-camera-ai :size="48" stroke="1.25" aria-hidden="true" />
+      </div>
+      <div v-if="generationError && !generating" class="generationError nodrag nopan nowheel" role="alert" @pointerdown.stop @mousedown.stop @dblclick.stop @keydown.stop>
+        <icon-alert-circle :size="20" aria-hidden="true" />
+        <strong>视频生成失败</strong>
+        <div class="errorDetail">{{ generationError }}</div>
+        <el-button :icon="IconRefresh" :disabled="generationDisabled" @click.stop="startGeneration().catch(error => showNodeError(error, '视频生成失败'))">点击重试</el-button>
       </div>
     </mediaNodePreview>
     <template #bottom>
@@ -123,7 +129,7 @@
             <el-button
               class="sendButton"
               :icon="running ? IconPlayerStop : IconArrowUp"
-              :disabled="costBlocked || actions?.processing || cancelling || deleting || uploading || (!generating && !pendingRecovery && (!selectedModel || (data.retake ? !retakeReady : !generationPrompt)))"
+              :disabled="generationDisabled"
               :title="running ? '停止生成' : pendingRecovery ? '复查任务' : data.retake ? '重拍所选片段' : '生成视频'"
               :aria-label="running ? '停止生成' : pendingRecovery ? '复查任务' : data.retake ? '重拍所选片段' : '生成视频'"
               @click="running ? generationState.cancel().catch(error => showNodeError(error, '停止生成失败')) : startGeneration().catch((error) => showNodeError(error, '视频生成失败'))" />
@@ -140,7 +146,7 @@
 import mediaNodePreview from "@toonflow/node-shared/mediaNodePreview";
 import { computed, nextTick, onMounted, onScopeDispose, ref, shallowRef, watch } from "vue";
 import { ElButton, ElCard, ElOption, ElOptionGroup, ElDropdown, ElDropdownMenu, ElDropdownItem } from "element-plus";
-import { IconCameraAi, IconSparkles, IconArrowUp, IconPlayerStop, IconPlayerPlay, IconPlayerPause, IconTrash, IconTransfer, IconMusic, IconLayersSubtract, IconScissors, IconMovie, IconPhotoScan, IconPlayerSkipBack, IconPlayerSkipForward } from "@tabler/icons-vue";
+import { IconCameraAi, IconAlertCircle, IconRefresh, IconSparkles, IconArrowUp, IconPlayerStop, IconPlayerPlay, IconPlayerPause, IconTrash, IconTransfer, IconMusic, IconLayersSubtract, IconScissors, IconMovie, IconPhotoScan, IconPlayerSkipBack, IconPlayerSkipForward } from "@tabler/icons-vue";
 import { findNodeModel, getNodeModelIdentity, getNodeModelKey, nodeSkeleton, nodeTools, useNode, useNodeModelMemory, useNodeModelSelection, z, type NodeMediaModel, type NodeMediaResult, type NodeVideoRequest, type NodeHandle } from "@toonflow/nodes-scaffold/runtime";
 import { groupNodeModels } from "@toonflow/node-shared/groupNodeModels";
 import { getVideoRatios } from "@toonflow/providers";
@@ -542,7 +548,9 @@ const generationState = useNodeGeneration(outputs, () => generationController?.a
     return clips.every(clip => typeof clip?.source === "string") ? applyRetake(results, clips as RetakeRecovery[], signal) : Promise.resolve(results[0] ?? []);
   },
 });
-const { generating, running, costBlocked, pendingRecovery, cancelling } = generationState;
+const { generating, running, costBlocked, pendingRecovery, cancelling, error: generationError } = generationState;
+const generationDisabled = computed(() => costBlocked.value || actions.value?.processing || cancelling.value || deleting.value || uploading.value
+  || (!generating.value && !pendingRecovery.value && (!selectedModel.value || (data.value.retake ? !retakeReady.value : !generationPrompt.value))));
 // 重拍从点击开始到拼接完成都遮罩节点并说明当前阶段；遮罩时底部面板隐藏，改由标题栏停止。
 const retakeStage = ref("");
 watch(generating, value => { if (!value) retakeStage.value = ""; });
@@ -927,6 +935,38 @@ nodeTools.register({
     place-items: center;
     min-height: 144px;
     color: var(--el-text-color-placeholder);
+  }
+
+  .generationError {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 12px;
+    min-height: 0;
+    background: var(--el-bg-color-overlay);
+    color: var(--el-color-danger);
+    text-align: center;
+
+    > :not(.errorDetail) {
+      flex-shrink: 0;
+    }
+
+    .errorDetail {
+      min-height: 0;
+      max-width: 100%;
+      max-height: 72px;
+      overflow: auto;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      color: var(--el-text-color-secondary);
+      font-size: 12px;
+      line-height: 1.5;
+      user-select: text;
+    }
   }
 
 }
