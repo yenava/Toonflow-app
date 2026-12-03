@@ -4,7 +4,9 @@ import http from "@/lib/http";
 import type { CustomProvider } from "@/stores/settings";
 
 type BuiltinVendor = { id: string; name: string; description: string; updateTime: number; version?: string };
-const apiopenccVendor: BuiltinVendor = { id: "apiopencc", name: "APIOpenCC", description: "使用自己的 API Key 接入文本和图像模型", updateTime: 0, version: "1.0.0" };
+function getApiopenccVendor(kind: "language" | "media"): BuiltinVendor {
+  return { id: "apiopencc", name: "APIOpenCC", description: "使用自己的 API Key 接入文本、图像和视频模型", updateTime: 0, version: kind === "media" ? "1.1.0" : "1.0.0" };
+}
 export type BuiltinLanguageProvider = CustomProvider & {
   readme?: string;
   rules?: Record<string, unknown>[];
@@ -19,6 +21,7 @@ export async function getBuiltinSource<T extends { id: string }>(kind: "language
 }
 
 export function useBuiltinProviders<T extends { id: string }>(kind: "language" | "media", enabled: () => boolean) {
+  const apiopenccVendor = getApiopenccVendor(kind);
   const vendors = shallowRef<BuiltinVendor[]>([]);
   const selectedProvider = ref("");
   const activeProvider = shallowRef<T>();
@@ -75,6 +78,7 @@ export function useBuiltinProviders<T extends { id: string }>(kind: "language" |
 }
 
 export function useBuiltinUpgrades(kind: "language" | "media") {
+  const apiopenccVendor = getApiopenccVendor(kind);
   const latestVersions = shallowRef(new Map([[apiopenccVendor.id, apiopenccVendor.version!]]));
   const controller = new AbortController();
   onBeforeUnmount(() => controller.abort());

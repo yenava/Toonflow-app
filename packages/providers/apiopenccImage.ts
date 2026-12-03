@@ -16,11 +16,126 @@ function decodeImage(data: string) {
   return Buffer.from(base64, "base64");
 }
 
+function getApiKey(context: ProviderContext) {
+  const apiKey = typeof context.config.apiKey === "string" ? context.config.apiKey.trim() : "";
+  if (!apiKey || apiKey.length > 8192 || /[\r\n]/.test(apiKey)) throw new Error("请在媒体模型设置中填写有效的 APIOpenCC API Key");
+  return apiKey;
+}
+
+function mediaUrl(input: MediaInput, type: "image" | "video" | "audio") {
+  if (input.type === "url") {
+    const url = new URL(input.url);
+    if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) throw new Error("参考素材须为不含凭据的 HTTP/HTTPS URL");
+    return url.href;
+  }
+  if (!new RegExp(`^${type}/[a-z0-9.+-]+$`, "i").test(input.mimeType)) throw new Error("参考素材 MIME 类型无效");
+  let data = input.type === "binary" ? Buffer.from(input.data).toString("base64") : input.data;
+  if (data.startsWith("data:")) {
+    const match = /^data:([^;,]+);base64,([\s\S]+)$/.exec(data);
+    if (!match || match[1].toLowerCase() !== input.mimeType.toLowerCase()) throw new Error("参考素材 Data URL 与 MIME 类型不一致");
+    data = match[2];
+  }
+  data = data.replace(/\s/g, "");
+  if (!data || !/^[a-z0-9+/]+={0,2}$/i.test(data) || data.length % 4 === 1 || data.length > Math.ceil(100 * 1024 * 1024 / 3) * 4) {
+    throw new Error("参考素材 base64 无效或超过本地 100 MB 限制");
+  }
+  return `data:${input.mimeType};base64,${data}`;
+}
+
+async function videoJson(context: ProviderContext, path: string, signal: AbortSignal, body?: unknown) {
+  const response = await context.tool.fetch(`https://apiopencc.com/v1/video/generations${path}`, {
+    method: body === undefined ? "GET" : "POST", signal, redirect: "error",
+    headers: { Authorization: `Bearer ${getApiKey(context)}`, "Content-Type": "application/json" },
+    ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  });
+  let result: unknown;
+  try { result = await response.json(); }
+  catch {
+    signal.throwIfAborted();
+    throw new Error(`APIOpenCC 视频接口返回非 JSON 响应（HTTP ${response.status}）`);
+  }
+  if (!response.ok || !result || typeof result !== "object" || Array.isArray(result)) {
+    throw new Error(`APIOpenCC 视频请求失败（HTTP ${response.status}）：${context.tool.errorMessage(result)}`);
+  }
+  return result as Record<string, unknown>;
+}
+
+async function downloadVideo(context: ProviderContext, address: string, signal: AbortSignal): Promise<MediaAsset[]> {
+  let url = new URL(address, "https://apiopencc.com");
+  for (let redirects = 0; redirects <= 5; redirects++) {
+    if (url.protocol !== "https:" || url.username || url.password) throw new Error("视频下载地址须为不含凭据的 HTTPS URL");
+    // 跨域存储重定向只使用签名 URL，API Key 仅发送到 APIOpenCC 同源。
+    const headers: Record<string, string> = {};
+    if (url.origin === "https://apiopencc.com") headers.Authorization = `Bearer ${getApiKey(context)}`;
+    const response = await context.tool.fetch(url, { signal, redirect: "manual", headers });
+    if ([301, 302, 303, 307, 308].includes(response.status)) {
+      await response.body?.cancel();
+      const location = response.headers.get("location");
+      if (!location) throw new Error("视频下载重定向缺少地址");
+      url = new URL(location, url);
+      continue;
+    }
+    if (!response.ok || Number(response.headers.get("content-length")) > 100 * 1024 * 1024) {
+      await response.body?.cancel();
+      throw new Error(`视频下载失败或超过本地 100 MB 限制（HTTP ${response.status}）`);
+    }
+    const reader = response.body?.getReader();
+    if (!reader) throw new Error("视频下载内容为空");
+    const chunks: Uint8Array[] = [];
+    let size = 0;
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.byteLength;
+        if (size > 100 * 1024 * 1024) throw new Error("视频超过本地 100 MB 限制");
+        chunks.push(value);
+      }
+    } finally { await reader.cancel(); }
+    if (!size) throw new Error("视频下载内容为空");
+    const mimeType = response.headers.get("content-type")?.split(";")[0].trim().toLowerCase();
+    if (mimeType && mimeType !== "application/octet-stream" && !mimeType.startsWith("video/")) throw new Error("视频下载返回了非视频内容");
+    return [{ mediaType: "video", type: "binary", data: Buffer.concat(chunks, size), mimeType: mimeType?.startsWith("video/") ? mimeType : "video/mp4" }];
+  }
+  throw new Error("视频下载重定向次数过多");
+}
+
+async function waitForVideo(context: ProviderContext, taskId: string): Promise<MediaAsset[]> {
+  const signal = AbortSignal.any([AbortSignal.timeout(1800000), ...(context.signal ? [context.signal] : [])]);
+  try {
+    while (true) {
+      signal.throwIfAborted();
+      const result = await videoJson(context, `/${encodeURIComponent(taskId)}`, signal);
+      if (result.status === "failed") {
+        const error = result.error as { code?: unknown } | undefined;
+        throw Object.assign(new Error(`生成失败（${String(error?.code ?? "unknown")}）：${context.tool.errorMessage(result.error)}`), { code: "MEDIA_TASK_FAILED" });
+      }
+      if (result.status === "completed") {
+        const metadata = result.metadata as { url?: unknown } | undefined;
+        if (typeof metadata?.url !== "string" || !metadata.url.trim()) throw new Error("已完成任务缺少 metadata.url");
+        return await downloadVideo(context, metadata.url, signal);
+      }
+      if (!["queued", "in_progress"].includes(String(result.status))) throw new Error(`无法识别视频任务状态：${context.tool.errorMessage(result)}`);
+      await new Promise<void>((resolve, reject) => {
+        const abort = () => { clearTimeout(timer); reject(signal.reason); };
+        const timer = setTimeout(() => { signal.removeEventListener("abort", abort); resolve(); }, 5000);
+        signal.addEventListener("abort", abort, { once: true });
+        if (signal.aborted) abort();
+      });
+    }
+  } catch (error) {
+    throw Object.assign(new Error(`APIOpenCC 视频任务 ${taskId}：${context.tool.errorMessage(error)}`), {
+      code: (error as { code?: unknown })?.code,
+      name: context.signal?.aborted ? "AbortError" : "Error",
+    });
+  }
+}
+
 export default {
   id: "apiopencc",
   label: "APIOpenCC",
-  version: "1.0.0",
-  readme: "使用自己的 APIOpenCC API Key。GPT Image 2 支持文生图、单图编辑和多参考图编辑；预设尺寸为 1024×1024，画质可选 low、medium、high、auto。每次生成一张图片，暂不支持蒙版局部重绘。",
+  version: "1.1.0",
+  readme: "使用自己的 APIOpenCC API Key。GPT Image 2 支持文生图和参考图编辑，预设 1024×1024。Seedance 2.0 Fast 支持异步视频生成与任务恢复，界面预设 5 秒、720p/1080p、16:9；参考模式每类素材最多一个为本地预设，实际组合以模型能力为准。视频其他上游参数可通过 metadata 透传。",
   rules: [{
     type: "input", field: "apiKey", title: "API Key", value: "",
     props: { type: "password", showPassword: true, autocomplete: "off" },
@@ -42,10 +157,16 @@ export default {
         { label: "自动 (auto)", value: "auto" },
       ],
     }],
+  }, {
+    id: "dreamina-seedance-2-0-fast-260128",
+    label: "Dreamina Seedance 2.0 Fast",
+    type: "video",
+    mode: ["text", "singleImage", ["imageReference:1", "videoReference:1", "audioReference:1"]],
+    audio: "optional",
+    durationResolutionMap: [{ duration: [5], resolution: ["720p", "1080p"], ratio: ["16:9"] }],
   }],
   async generateImage(request) {
-    const apiKey = typeof this.config.apiKey === "string" ? this.config.apiKey.trim() : "";
-    if (!apiKey || apiKey.length > 8192 || /[\r\n]/.test(apiKey)) throw new Error("请在媒体模型设置中填写有效的 APIOpenCC API Key");
+    const apiKey = getApiKey(this);
     if (!request.model.trim() || !request.prompt.trim()) throw new Error("请选择图像模型并填写提示词");
     if (request.mask) throw new Error("APIOpenCC 当前适配暂不支持蒙版，请使用参考图编辑");
     if (request.n !== undefined && request.n !== 1) throw new Error("APIOpenCC 当前适配每次仅生成一张图片");
@@ -108,5 +229,44 @@ export default {
     if (!item || typeof item !== "object" || !("b64_json" in item) || typeof item.b64_json !== "string") throw new Error("APIOpenCC 响应缺少 data[].b64_json");
     const bytes = decodeImage(item.b64_json);
     return [{ mediaType: "image", type: "base64", data: bytes.toString("base64"), mimeType: imageMime(bytes) }];
+  },
+  async generateVideo(request) {
+    getApiKey(this);
+    if (request.model !== "dreamina-seedance-2-0-fast-260128" || !request.prompt.trim()) throw new Error("请选择 Seedance 视频模型并填写提示词");
+    if (request.firstFrame || request.lastFrame) throw new Error("请通过参考图片模式传入素材，当前文档未定义首尾帧角色");
+    const extra = request.other ?? {};
+    if (extra.metadata !== undefined && (!extra.metadata || typeof extra.metadata !== "object" || Array.isArray(extra.metadata))) throw new Error("metadata 须为对象");
+    const metadata = { ...(extra.metadata as Record<string, unknown> | undefined) };
+    const duration = request.duration ?? metadata.duration ?? 5;
+    if (typeof duration !== "number" || !Number.isInteger(duration) || (duration !== -1 && (duration < 1 || duration > 3600))) throw new Error("视频时长须为 -1 或 1 至 3600 的整数，实际支持范围以模型为准");
+    metadata.resolution = request.resolution ?? metadata.resolution ?? "720p";
+    metadata.ratio = request.ratio ?? metadata.ratio ?? "16:9";
+    metadata.watermark = request.watermark ?? metadata.watermark ?? false;
+    if (request.generateAudio !== undefined) metadata.generate_audio = request.generateAudio;
+    if (metadata.content !== undefined && !Array.isArray(metadata.content)) throw new Error("metadata.content 须为数组");
+    const content = [...((metadata.content as unknown[] | undefined) ?? [])];
+    for (const [type, inputs] of [["audio", request.audios], ["video", request.videos]] as const) {
+      for (const input of inputs ?? []) content.push({ type: `${type}_url`, [`${type}_url`]: { url: mediaUrl(input, type) } });
+    }
+    const images = (request.images ?? []).map(image => mediaUrl(image, "image"));
+    if (content.length) {
+      content.push(...images.map(url => ({ type: "image_url", image_url: { url } })));
+      metadata.content = content;
+    }
+    const signal = AbortSignal.any([AbortSignal.timeout(120000), ...(this.signal ? [this.signal] : [])]);
+    const result = await videoJson(this, "", signal, {
+      model: request.model, prompt: request.prompt, seconds: String(duration), metadata,
+      ...(!content.length && images.length ? { images } : {}),
+    });
+    const taskId = result.id ?? result.task_id;
+    if (typeof taskId !== "string" || !/^[a-zA-Z0-9_-]{1,256}$/.test(taskId)) throw new Error(`APIOpenCC 未返回有效视频任务 ID：${this.tool.errorMessage(result)}`);
+    try { await this.saveTaskData?.({ kind: "apiopenccVideo", taskId }); }
+    catch (error) { throw new Error(`APIOpenCC 视频任务 ${taskId} 已提交，保存恢复信息失败：${this.tool.errorMessage(error)}`); }
+    return waitForVideo(this, taskId);
+  },
+  async resumeTask(data) {
+    getApiKey(this);
+    if (data.kind !== "apiopenccVideo" || typeof data.taskId !== "string" || !/^[a-zA-Z0-9_-]{1,256}$/.test(data.taskId)) throw new Error("APIOpenCC 视频恢复信息无效");
+    return waitForVideo(this, data.taskId);
   },
 } satisfies ProviderDefinition;

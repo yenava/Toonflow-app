@@ -7,7 +7,7 @@
           <el-tag size="small" type="success" effect="plain">默认供应商</el-tag>
           <el-tag v-if="installed" size="small" type="info" effect="plain">已添加</el-tag>
         </div>
-        <el-text type="info" size="small">{{ scope === 'text' ? 'OpenAI 兼容文本接口' : 'GPT Image 2 文生图与参考图编辑' }} · 填写自己的 API Key</el-text>
+        <el-text type="info" size="small">{{ scope === 'text' ? 'OpenAI 兼容文本接口' : 'GPT Image 2 图片与 Seedance 2.0 Fast 视频' }} · 填写自己的 API Key</el-text>
       </div>
       <el-space wrap>
         <el-link href="https://apiopencc.com" target="_blank" rel="noopener noreferrer" type="primary">打开 APIOpenCC</el-link>
