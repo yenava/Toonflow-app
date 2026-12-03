@@ -57,7 +57,14 @@ async function videoJson(context: ProviderContext, path: string, signal: AbortSi
   if (!response.ok || !result || typeof result !== "object" || Array.isArray(result)) {
     throw new Error(`APIOpenCC 视频请求失败（HTTP ${response.status}）：${context.tool.errorMessage(result)}`);
   }
-  return result as Record<string, unknown>;
+  const payload = result as Record<string, unknown>;
+  if (payload.code !== undefined) {
+    if (payload.code !== "success" || !payload.data || typeof payload.data !== "object" || Array.isArray(payload.data)) {
+      throw new Error(`APIOpenCC 视频请求失败：${context.tool.errorMessage(payload) || String(payload.code)}`);
+    }
+    return payload.data as Record<string, unknown>;
+  }
+  return payload;
 }
 
 async function downloadVideo(context: ProviderContext, address: string, signal: AbortSignal): Promise<MediaAsset[]> {
@@ -106,16 +113,18 @@ async function waitForVideo(context: ProviderContext, taskId: string): Promise<M
     while (true) {
       signal.throwIfAborted();
       const result = await videoJson(context, `/${encodeURIComponent(taskId)}`, signal);
-      if (result.status === "failed") {
+      const status = String(result.status ?? "").toLowerCase();
+      if (["failed", "failure"].includes(status)) {
         const error = result.error as { code?: unknown } | undefined;
-        throw Object.assign(new Error(`生成失败（${String(error?.code ?? "unknown")}）：${context.tool.errorMessage(result.error)}`), { code: "MEDIA_TASK_FAILED" });
+        throw Object.assign(new Error(`生成失败（${String(error?.code ?? "unknown")}）：${context.tool.errorMessage(result.error ?? result.fail_reason)}`), { code: "MEDIA_TASK_FAILED" });
       }
-      if (result.status === "completed") {
+      if (["completed", "success", "succeeded"].includes(status)) {
         const metadata = result.metadata as { url?: unknown } | undefined;
-        if (typeof metadata?.url !== "string" || !metadata.url.trim()) throw new Error("已完成任务缺少 metadata.url");
-        return await downloadVideo(context, metadata.url, signal);
+        const url = metadata?.url ?? result.result_url;
+        if (typeof url !== "string" || !url.trim()) throw new Error("已完成任务缺少 metadata.url 或 result_url");
+        return await downloadVideo(context, url, signal);
       }
-      if (!["queued", "in_progress"].includes(String(result.status))) throw new Error(`无法识别视频任务状态：${context.tool.errorMessage(result)}`);
+      if (!["queued", "not_start", "submitted", "in_progress", "running"].includes(status)) throw new Error(`无法识别视频任务状态：${status || "缺失"}`);
       await new Promise<void>((resolve, reject) => {
         const abort = () => { clearTimeout(timer); reject(signal.reason); };
         const timer = setTimeout(() => { signal.removeEventListener("abort", abort); resolve(); }, 5000);
@@ -134,7 +143,7 @@ async function waitForVideo(context: ProviderContext, taskId: string): Promise<M
 export default {
   id: "apiopencc",
   label: "APIOpenCC",
-  version: "1.1.0",
+  version: "1.1.1",
   readme: "使用自己的 APIOpenCC API Key。GPT Image 2 支持文生图和参考图编辑，预设 1024×1024。Seedance 2.0 Fast 支持异步视频生成与任务恢复，界面预设 5 秒、720p/1080p、16:9；参考模式每类素材最多一个为本地预设，实际组合以模型能力为准。视频其他上游参数可通过 metadata 透传。",
   rules: [{
     type: "input", field: "apiKey", title: "API Key", value: "",
@@ -258,7 +267,7 @@ export default {
       model: request.model, prompt: request.prompt, seconds: String(duration), metadata,
       ...(!content.length && images.length ? { images } : {}),
     });
-    const taskId = result.id ?? result.task_id;
+    const taskId = result.task_id ?? result.id;
     if (typeof taskId !== "string" || !/^[a-zA-Z0-9_-]{1,256}$/.test(taskId)) throw new Error(`APIOpenCC 未返回有效视频任务 ID：${this.tool.errorMessage(result)}`);
     try { await this.saveTaskData?.({ kind: "apiopenccVideo", taskId }); }
     catch (error) { throw new Error(`APIOpenCC 视频任务 ${taskId} 已提交，保存恢复信息失败：${this.tool.errorMessage(error)}`); }
