@@ -139,7 +139,20 @@
     </template>
   </nodeSkeleton>
   <el-dialog v-model="errorDetailsVisible" title="查看错误详情" width="min(640px, calc(100vw - 32px))" alignCenter appendToBody destroyOnClose>
-    <div class="errorMessage nodrag nopan nowheel" tabindex="0" @pointerdown.stop @mousedown.stop @dblclick.stop @keydown.stop>{{ generationError }}</div>
+    <div class="errorDetails nodrag nopan nowheel" @pointerdown.stop @mousedown.stop @dblclick.stop @keydown.stop>
+      <template v-if="generationErrorHint">
+        <strong>{{ translate(generationErrorHint.reason) }}</strong>
+        <p>{{ translate(generationErrorHint.suggestion) }}</p>
+      </template>
+      <template v-else>
+        <strong>暂时无法确认具体原因</strong>
+        <p>请查看下方原始报错，可将其中的任务编号和请求编号提供给供应商协助排查。</p>
+      </template>
+      <details :open="!generationErrorHint">
+        <summary>原始报错（供排查使用）</summary>
+        <div class="errorMessage" tabindex="0">{{ generationError }}</div>
+      </details>
+    </div>
   </el-dialog>
   <video v-if="sourceUrl" :key="sourceUrl" hidden preload="metadata" :src="sourceUrl" @loadedmetadata="readSourceDuration" />
   <videoActions ref="actions" :file="outputFile" :src="previewUrl" :disabled="generating || deleting || uploading" />
@@ -148,6 +161,7 @@
 <script setup lang="ts">
 import mediaNodePreview from "@toonflow/node-shared/mediaNodePreview";
 import { computed, nextTick, onMounted, onScopeDispose, ref, shallowRef, watch } from "vue";
+import { markMessages, translate } from "@toonflow/i18n/vue";
 import { ElButton, ElCard, ElDialog, ElOption, ElOptionGroup, ElDropdown, ElDropdownMenu, ElDropdownItem } from "element-plus";
 import { IconCameraAi, IconAlertCircle, IconRefresh, IconSparkles, IconArrowUp, IconPlayerStop, IconPlayerPlay, IconPlayerPause, IconTrash, IconTransfer, IconMusic, IconLayersSubtract, IconScissors, IconMovie, IconPhotoScan, IconPlayerSkipBack, IconPlayerSkipForward } from "@tabler/icons-vue";
 import { findNodeModel, getNodeModelIdentity, getNodeModelKey, nodeSkeleton, nodeTools, useNode, useNodeModelMemory, useNodeModelSelection, z, type NodeMediaModel, type NodeMediaResult, type NodeVideoRequest, type NodeHandle } from "@toonflow/nodes-scaffold/runtime";
@@ -553,6 +567,79 @@ const generationState = useNodeGeneration(outputs, () => generationController?.a
 });
 const { generating, running, costBlocked, pendingRecovery, cancelling, failed: generationFailed, error: generationError } = generationState;
 const errorDetailsVisible = ref(false);
+const generationErrorHints = markMessages([
+  {
+    pattern: /copyright restrictions|生成结果.*版权限制/i,
+    reason: "生成结果可能涉及版权限制",
+    suggestion: "请使用原创或已获授权的素材，检查提示词中的角色、作品或品牌引用，调整后点击节点上的“点击重试”。如已获得授权，请联系供应商核实。",
+  },
+  {
+    pattern: /版权 IP (?:不存在或未授权|当前不可用)/i,
+    reason: "所用版权 IP 未授权或暂不可用",
+    suggestion: "请联系供应商确认该版权 IP 的授权和可用状态，或使用其他已获授权的素材后重试。",
+  },
+  {
+    pattern: /InputTextSensitiveContentDetected/i,
+    reason: "提示词未通过内容安全审核",
+    suggestion: "请检查并修改提示词中可能违反平台规则的内容，再点击节点上的“点击重试”。",
+  },
+  {
+    pattern: /Input(?:Image|Video|Audio)SensitiveContentDetected/i,
+    reason: "参考素材未通过内容安全审核",
+    suggestion: "请检查输入的图片、视频或音频，使用符合平台规则的素材后重试。原始报错可查看具体素材类型。",
+  },
+  {
+    pattern: /OutputVideoSensitiveContentDetected/i,
+    reason: "生成视频未通过内容安全审核",
+    suggestion: "请检查提示词和参考素材，调整可能违反平台规则的内容后重试。",
+  },
+  {
+    pattern: /OPEN_API_ERROR_CODE_INSUFFICIENT_BALANCE|insufficient (?:wallet )?balance|余额不足/i,
+    reason: "供应商账户余额不足",
+    suggestion: "请前往供应商平台检查账户余额，充值后再点击节点上的“点击重试”。",
+  },
+  {
+    pattern: /OperationDenied\.NoPermission|无该产品调用权限/i,
+    reason: "账户尚未获得该视频产品的调用权限",
+    suggestion: "请联系供应商开通所选视频产品的权限，确认 API Key 有权使用该模型后重试。",
+  },
+  {
+    pattern: /AuthenticationError|HTTP 401\b|invalid api[ _-]?key/i,
+    reason: "API Key 验证失败",
+    suggestion: "请在“设置 → 媒体模型”中检查并保存正确的 API Key，同时确认供应商的 IP 白名单允许当前网络访问。",
+  },
+  {
+    pattern: /AccessDenied|HTTP 403\b/i,
+    reason: "供应商拒绝了本次访问",
+    suggestion: "请检查 API Key 的模型权限和访问限制，或联系供应商确认具体原因。",
+  },
+  {
+    pattern: /QuotaExceeded/i,
+    reason: "已达到供应商的配额或并发上限",
+    suggestion: "请等待正在生成的任务完成后重试。如仍失败，请在供应商平台检查配额或申请提高额度。",
+  },
+  {
+    pattern: /RateLimitExceeded|HTTP 429\b/i,
+    reason: "供应商暂时限制了请求",
+    suggestion: "请稍后再试，减少同时提交的任务。如持续失败，请联系供应商确认请求频率和配额限制。",
+  },
+  {
+    pattern: /InvalidParameter\.TaskType(?:Constraint|Mismatch)/i,
+    reason: "任务类型与生成参数不匹配",
+    suggestion: "请根据所选模型的要求检查视频比例、时长和参考素材，调整后重试。",
+  },
+  {
+    pattern: /InvalidParameter/i,
+    reason: "生成参数或参考素材不符合模型要求",
+    suggestion: "请检查所选模型支持的时长、分辨率、比例和参考素材要求。原始报错可查看具体不符合要求的参数。",
+  },
+  {
+    pattern: /InternalServiceError|InternalError|HTTP 50[0234]\b/i,
+    reason: "供应商服务暂时异常",
+    suggestion: "请稍后点击节点上的“点击重试”。如持续失败，请将原始报错中的任务编号和请求编号提供给供应商。",
+  },
+]);
+const generationErrorHint = computed(() => generationErrorHints.find(hint => hint.pattern.test(generationError.value)));
 const generationDisabled = computed(() => costBlocked.value || actions.value?.processing || cancelling.value || deleting.value || uploading.value
   || (!generating.value && !pendingRecovery.value && (!selectedModel.value || (data.value.retake ? !retakeReady.value : !generationPrompt.value))));
 // 重拍从点击开始到拼接完成都遮罩节点并说明当前阶段；遮罩时底部面板隐藏，改由标题栏停止。
@@ -962,13 +1049,36 @@ nodeTools.register({
 
 }
 
-.errorMessage {
+.errorDetails {
   max-height: 60vh;
   overflow: auto;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
   line-height: 1.6;
-  user-select: text;
+
+  > strong {
+    color: var(--el-color-danger);
+    font-size: 16px;
+  }
+
+  > p {
+    margin: 12px 0 20px;
+  }
+
+  details {
+    summary {
+      cursor: pointer;
+      color: var(--el-text-color-secondary);
+    }
+
+    .errorMessage {
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--el-fill-color-light);
+      border-radius: 6px;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+      user-select: text;
+    }
+  }
 }
 
 .promptCard {
