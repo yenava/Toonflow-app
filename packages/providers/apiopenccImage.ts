@@ -24,10 +24,17 @@ function getApiKey(context: ProviderContext) {
 
 function mediaUrl(input: MediaInput, type: "image" | "video" | "audio") {
   if (input.type === "url") {
-    const url = new URL(input.url);
-    if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) throw new Error("参考素材须为不含凭据的 HTTP/HTTPS URL");
+    const value = input.url.trim();
+    if (value.length > 4000) throw new Error("OpenCC 参考素材地址不能超过 4000 个字符");
+    if (/^asset:\/\//i.test(value)) {
+      if (!/^asset:\/\/(?:\d+|asset-[a-z0-9_-]+)$/i.test(value)) throw new Error("OpenCC 素材地址须为有效的 asset:// 素材 ID");
+      return value;
+    }
+    const url = new URL(value);
+    if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) throw new Error("参考素材须为不含凭据的 HTTP/HTTPS 或 asset:// 地址");
     return url.href;
   }
+  if (type === "video") throw new Error("OpenCC 不支持以内嵌 base64 发送本地视频。请使用公网 HTTP/HTTPS 视频地址，或先在 OpenCC 注册素材后使用 asset:// 素材 ID");
   if (!new RegExp(`^${type}/[a-z0-9.+-]+$`, "i").test(input.mimeType)) throw new Error("参考素材 MIME 类型无效");
   let data = input.type === "binary" ? Buffer.from(input.data).toString("base64") : input.data;
   if (data.startsWith("data:")) {
@@ -143,7 +150,7 @@ async function waitForVideo(context: ProviderContext, taskId: string): Promise<M
 export default {
   id: "apiopencc",
   label: "OpenCC",
-  version: "1.1.2",
+  version: "1.1.3",
   readme: "使用自己的 OpenCC API Key。GPT Image 2 支持文生图和参考图编辑，预设 1024×1024。Seedance 2.0 Fast 支持异步视频生成与任务恢复，界面预设 5 秒、720p/1080p、16:9；参考模式每类素材最多一个为本地预设，实际组合以模型能力为准。视频其他上游参数可通过 metadata 透传。",
   rules: [{
     type: "input", field: "apiKey", title: "API Key", value: "",
