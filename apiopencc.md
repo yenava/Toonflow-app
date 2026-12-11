@@ -23,14 +23,14 @@ OpenCC 是本工作台的官方模型供应商。在「设置 → 文本模型�
 
 ## 视频模型
 
-1. 在「设置 → 媒体模型」添加 OpenCC 并填写自己的 API Key。已安装旧版媒体供应商的用户通过升级入口更新到 1.1.3。
-2. 在视频生成节点选择 `OpenCC / Dreamina Seedance 2.0 Fast`，客户端模型名为 `dreamina-seedance-2-0-fast-260128`。
-3. 界面按提供的接口文档预设 5 秒、720p／1080p、16:9，支持文生视频和单图参考。组合参考模式提供图片、音频、视频各一个的本地预设，素材组合的实际支持情况由上游决定。
-4. 视频专属的其他参数通过 `other.metadata` 透传，例如 `seed`、`camera_fixed`、`return_last_frame`。公共时长、分辨率、比例及音频开关优先采用节点的对应字段。文档未列出完整模型能力范围，界面预设仅覆盖文档示例。
+1. 在「设置 → 媒体模型」添加 OpenCC 并填写自己的 API Key。已安装旧版媒体供应商的用户通过升级入口更新到 1.1.10。
+2. 在视频生成节点选择 OpenCC 的 Dreamina Seedance 2.0、2.0 Fast、2.0 Mini、2.5 或 2.5 Flash，对应模型 ID 为 `dreamina-seedance-2.0`、`dreamina-seedance-2.0-fast`、`dreamina-seedance-2.0-mini`、`dreamina-seedance-2.5`、`dreamina-seedance-2.5-flash`。
+3. Seedance 2.0 系列支持 4–15 秒，2.5 系列支持 4–30 秒，均支持自动时长；默认 5 秒，分辨率和比例预设为 720p、16:9，支持文生视频和多图参考。组合参考模式的本地能力预设为最多 9 张图片、1 段音频和 1 段视频；具体组合仍由上游校验。
+4. 视频专属的其他参数通过 `other.metadata` 透传，例如 `seed`、`camera_fixed`、`return_last_frame`。公共时长、分辨率和比例优先采用节点的对应字段。接口未定义生成音频开关参数，因此不会发送该字段。实际支持范围以 OpenCC 对应渠道为准。
 
-提交使用 `POST /v1/video/generations`，时长转换为整数字符串 `seconds`。仅图片参考时传入顶层 `images`；组合参考时将图片、音频和视频统一放入 `metadata.content`。图片和音频可使用 Data URL，视频仅接受 HTTP/HTTPS 或已注册的 `asset://` 素材地址，本地视频会在提交前提示用户改用受支持的地址。接口文档未定义首尾帧角色，节点使用参考图片模式。
+提交和查询使用 `POST /v1/videos` 与 `GET /v1/videos/{task_id}`。请求中的参考图放在顶层 `images` 数组，时长、分辨率和比例放在 `metadata.duration`、`metadata.resolution`、`metadata.aspect_ratio` 和 `metadata.ratio`。水印字段不发送。音频和视频参考仍按 `metadata.content` 传入，格式适用于 DoubaoVideo 渠道。图片和音频可使用 Data URL，视频仅接受 HTTP/HTTPS 或已注册的 `asset://` 素材地址，本地视频会在提交前提示用户改用受支持的地址。节点使用参考图片模式。任务完成后通过 `GET /v1/videos/{task_id}/content` 下载视频。
 
-接单后立即通过现有任务机制保存任务 ID，以 `GET /v1/video/generations/{task_id}` 每 5 秒查询。每轮等待最多 30 分钟，等待中断、查询异常或下载失败后，可通过现有任务恢复入口继续查询原任务。明确失败会记录任务 ID、错误码和脱敏错误。提交请求不自动重试。
+接单后立即通过现有任务机制保存任务 ID，以 `GET /v1/videos/{task_id}` 每 5 秒查询。每轮等待最多 30 分钟，等待中断、查询异常或下载失败后，可通过现有任务恢复入口继续查询原任务。明确失败会记录任务 ID、错误码和脱敏错误。提交请求不自动重试。
 
 查询兼容文档中的直接任务对象及实际接口的 `{ code: "success", data: ... }` 包装，识别 `IN_PROGRESS`、`SUCCESS`、`FAILURE` 等状态。完成后从 `metadata.url` 或 `result_url` 下载成片，API Key 仅发往 `https://apiopencc.com` 同源地址，跨域重定向使用目标 URL 自带的授权信息。沿用本地单文件 100 MB 限制。
 

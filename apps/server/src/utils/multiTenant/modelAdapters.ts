@@ -35,7 +35,7 @@ const legacyMediaSchema = mediaUpstreamSchema.extend({
   kind: z.literal("multiTenantMediaRoute"), route: modelRouteSchema,
   revision: z.number().int().min(1).max(2147483647),
 });
-const requestSchema = z.object({ other: z.unknown().optional(), duration: z.number().finite().positive().optional() });
+const requestSchema = z.object({ other: z.unknown().optional(), duration: z.union([z.number().finite().positive(), z.literal(-1)]).optional() });
 const secretField = /^keys?$|^host(?:name)?$|^port$|^protocol$|^proxy$|^model(?:Id)?$|^provider(?:Id)?$|api.?key|token|secret|password|auth|bearer|headers|cookie|credential|private.?key|access.?key|signature|url|endpoint|source|config/i;
 
 function fail(message: string, status = 400): never { throw Object.assign(new Error(message), { status }); }
@@ -234,7 +234,7 @@ function mediaCapabilities({ route, upstream: { model, secretValues } }: ModelEx
   const safe = z.object({
     mode: z.array(z.union([mode, z.array(referenceMode).min(1).max(3)])).max(32).optional(),
     durationResolutionMap: z.array(z.object({
-      duration: z.array(z.number().positive()).max(100),
+      duration: z.array(z.union([z.number().positive(), z.literal(-1)])).max(100),
       resolution: z.array(safeString).max(100),
       ratio: z.array(safeString).max(100).optional(),
     })).max(100).optional(),
@@ -304,6 +304,12 @@ const mediaAdapter: ModelAdapter<MediaUpstream, MediaCapabilities, Cloud> = {
   maximumUsage(execution, request) {
     validateMedia(execution, request);
     const { duration } = requestSchema.parse(request);
+    if (execution.route.type === "video" && duration === -1) {
+      const durations = execution.upstream.model.durationResolutionMap?.flatMap(item => item.duration) ?? [];
+      const maximum = Math.max(0, ...durations);
+      if (!durations.includes(-1) || !maximum) fail("模型未配置自动时长的最大值");
+      return { requests: 1, seconds: maximum };
+    }
     return { requests: 1, ...(execution.route.type === "video" && duration ? { seconds: duration } : {}) };
   },
 };

@@ -582,7 +582,7 @@ export async function refreshMediaProviderModels(fileName: string, revision: str
       mode: z.array(z.union([z.string().min(1), z.array(z.string().min(1))])).optional(),
       audio: z.union([z.literal("optional"), z.boolean()]).optional(),
       durationResolutionMap: z.array(z.object({
-        duration: z.array(z.number().positive()),
+        duration: z.array(z.union([z.number().positive(), z.literal(-1)])),
         resolution: z.array(z.string().min(1)),
         ratio: z.array(z.string()).optional(),
       })).optional(),

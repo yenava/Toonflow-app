@@ -467,7 +467,7 @@ function getMatchingModes(choice?: NodeMediaModel) {
 }
 
 function getDurations(choice: NodeMediaModel) {
-  return [...new Set((choice.durationResolutionMap ?? []).flatMap((item) => item.duration))].filter(duration => !data.value.retake || (duration >= 4 && duration <= 30)).sort((a, b) => a - b);
+  return [...new Set((choice.durationResolutionMap ?? []).flatMap((item) => item.duration))].filter(duration => !data.value.retake || (duration >= 4 && duration <= 30)).sort((a, b) => (a === -1 ? Infinity : a) - (b === -1 ? Infinity : b));
 }
 
 // 片段按 0.1 秒选取，每段独立四舍五入到整秒提交和报价：截取时拉伸到整秒，取回后再拉伸回选区时长拼接。
@@ -514,7 +514,7 @@ watch([selectedModel, () => data.value.duration, () => data.value.resolution, ()
   const durations = getDurations(choice);
   // 重拍的时长跟随当前片段，只用来筛选可选的分辨率和比例。
   if (data.value.retake) data.value.duration = requestDuration(clipLength.value, choice) ?? durations[0];
-  else if (!durations.includes(data.value.duration!)) data.value.duration = durations[0];
+  else if (!durations.includes(data.value.duration!)) data.value.duration = durations.includes(-1) && durations.includes(5) ? 5 : durations[0];
   const resolutions = getResolutions(choice, data.value.duration);
   if (!resolutions.includes(data.value.resolution)) data.value.resolution = resolutions[0] ?? "";
   data.value.ratio = (data.value.retake && sourceRatio(ratioOptions.value)) || selectRatio(ratioOptions.value, data.value.ratio);
@@ -941,7 +941,7 @@ nodeTools.register({
   parameters: z.strictObject({
     providerId: z.string().min(1).optional(),
     modelId: z.string().min(1).optional(),
-    duration: z.number().positive().optional(),
+    duration: z.union([z.number().positive(), z.literal(-1)]).optional().describe("-1 表示自动时长"),
     resolution: z.string().min(1).optional(),
     ratio: z.string().min(1).optional(),
     mode: z.union([z.string().min(1), z.array(z.string().min(1)).min(1)]).optional(),
@@ -959,7 +959,7 @@ nodeTools.register({
     if (!choice) throw new Error("请选择 getConfig 返回的有效视频模型");
     const durations = getDurations(choice);
     if (args.duration !== undefined && !durations.includes(args.duration)) throw new Error(`当前模型不支持时长 ${args.duration}，可选：${durations.join("、")}`);
-    const duration = args.duration ?? (durations.includes(data.value.duration!) ? data.value.duration : durations[0]);
+    const duration = args.duration ?? (durations.includes(data.value.duration!) ? data.value.duration : durations.includes(-1) && durations.includes(5) ? 5 : durations[0]);
     const resolutions = getResolutions(choice, duration);
     if (args.resolution !== undefined && !resolutions.includes(args.resolution)) throw new Error(`当前时长不支持分辨率 ${args.resolution}，可选：${resolutions.join("、")}`);
     const resolution = args.resolution ?? (resolutions.includes(data.value.resolution) ? data.value.resolution : resolutions[0] ?? "");

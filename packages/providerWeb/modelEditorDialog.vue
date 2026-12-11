@@ -268,7 +268,7 @@ function confirmModel() {
         const duration = row.duration.map(Number);
         const resolution = row.resolution.map(value => value.trim());
         const ratio = [...new Set(ratios.map(value => value.trim()).filter(Boolean))];
-        if (!duration.length || duration.some(value => !Number.isFinite(value) || value <= 0)) throw new Error(`第 ${index + 1} 组时长必须是正数`);
+        if (!duration.length || duration.some(value => !Number.isFinite(value) || value <= 0 && value !== -1)) throw new Error(`第 ${index + 1} 组时长必须是正数或 -1（自动）`);
         if (!resolution.length || resolution.some(value => !value)) throw new Error(`请填写第 ${index + 1} 组分辨率`);
         return { ...row, duration, resolution, ...(ratio.length ? { ratio } : {}) };
       });

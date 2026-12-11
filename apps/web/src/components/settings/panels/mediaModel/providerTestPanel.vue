@@ -31,7 +31,7 @@
           <div class="parameterGrid">
             <el-form-item v-if="activeModel?.type === 'video'" label="时长（秒）">
               <el-select v-if="hasVideoRatios" v-model="duration" clearable aria-label="视频时长">
-                <el-option v-for="item in durations" :key="item" :value="item" />
+                <el-option v-for="item in durations" :key="item" :value="item" :label="item === -1 ? '自动' : `${item}秒`" />
               </el-select>
               <el-input-number v-else v-model="duration" :min="1" :precision="0" controlsPosition="right" aria-label="视频时长" />
             </el-form-item>
@@ -145,7 +145,7 @@ const resolution = ref("");
 const duration = ref<number>();
 const mappings = computed(() => activeModel.value?.type === "video" ? activeModel.value.durationResolutionMap : undefined);
 const hasVideoRatios = computed(() => mappings.value?.some(row => row.ratio?.length) ?? false);
-const durations = computed(() => [...new Set(mappings.value?.flatMap(row => row.duration))].sort((a, b) => a - b));
+const durations = computed(() => [...new Set(mappings.value?.flatMap(row => row.duration))].sort((a, b) => (a === -1 ? Infinity : a) - (b === -1 ? Infinity : b)));
 const resolutions = computed(() => [...new Set(mappings.value
   ?.filter(row => !hasVideoRatios.value || duration.value === undefined || row.duration.includes(duration.value))
   .flatMap(row => row.resolution) ?? ["720p", "1080p"])]);

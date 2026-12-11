@@ -50,7 +50,7 @@ function mediaUrl(input: MediaInput, type: "image" | "video" | "audio") {
 }
 
 async function videoJson(context: ProviderContext, path: string, signal: AbortSignal, body?: unknown) {
-  const response = await context.tool.fetch(`https://apiopencc.com/v1/video/generations${path}`, {
+  const response = await context.tool.fetch(`https://apiopencc.com/v1/videos${path}`, {
     method: body === undefined ? "GET" : "POST", signal, redirect: "error",
     headers: { Authorization: `Bearer ${getApiKey(context)}`, "Content-Type": "application/json" },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
@@ -126,12 +126,9 @@ async function waitForVideo(context: ProviderContext, taskId: string): Promise<M
         throw Object.assign(new Error(`生成失败（${String(error?.code ?? "unknown")}）：${context.tool.errorMessage(result.error ?? result.fail_reason)}`), { code: "MEDIA_TASK_FAILED" });
       }
       if (["completed", "success", "succeeded"].includes(status)) {
-        const metadata = result.metadata as { url?: unknown } | undefined;
-        const url = metadata?.url ?? result.result_url;
-        if (typeof url !== "string" || !url.trim()) throw new Error("已完成任务缺少 metadata.url 或 result_url");
-        return await downloadVideo(context, url, signal);
+        return await downloadVideo(context, `/v1/videos/${encodeURIComponent(taskId)}/content`, signal);
       }
-      if (!["queued", "not_start", "submitted", "in_progress", "running"].includes(status)) throw new Error(`无法识别视频任务状态：${status || "缺失"}`);
+      if (!["queued", "not_start", "submitted", "in_progress", "running", "unknown"].includes(status)) throw new Error(`无法识别视频任务状态：${status || "缺失"}`);
       await new Promise<void>((resolve, reject) => {
         const abort = () => { clearTimeout(timer); reject(signal.reason); };
         const timer = setTimeout(() => { signal.removeEventListener("abort", abort); resolve(); }, 5000);
@@ -150,8 +147,8 @@ async function waitForVideo(context: ProviderContext, taskId: string): Promise<M
 export default {
   id: "apiopencc",
   label: "OpenCC",
-  version: "1.1.3",
-  readme: "使用自己的 OpenCC API Key。GPT Image 2 支持文生图和参考图编辑，预设 1024×1024。Seedance 2.0 Fast 支持异步视频生成与任务恢复，界面预设 5 秒、720p/1080p、16:9；参考模式每类素材最多一个为本地预设，实际组合以模型能力为准。视频其他上游参数可通过 metadata 透传。",
+  version: "1.1.10",
+  readme: "使用自己的 OpenCC API Key。GPT Image 2 支持文生图和参考图编辑，预设 1024×1024。Seedance 2.0、2.0 Fast、2.0 Mini、2.5 和 2.5 Flash 支持异步视频生成与任务恢复，2.0 系列支持 4–15 秒，2.5 系列支持 4–30 秒，均支持自动时长；分辨率和比例预设 720p、16:9；混合参考预设最多 9 张图片、1 段视频和 1 段音频，实际组合以模型能力为准。视频其他上游参数可通过 metadata 透传。",
   rules: [{
     type: "input", field: "apiKey", title: "API Key", value: "",
     props: { type: "password", showPassword: true, autocomplete: "off" },
@@ -174,12 +171,40 @@ export default {
       ],
     }],
   }, {
-    id: "dreamina-seedance-2-0-fast-260128",
+    id: "dreamina-seedance-2.0",
+    label: "Dreamina Seedance 2.0",
+    type: "video",
+    mode: ["text", "singleImage", ["imageReference:9", "videoReference:1", "audioReference:1"]],
+    audio: "optional",
+    durationResolutionMap: [{ duration: [-1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], resolution: ["720p"], ratio: ["16:9"] }],
+  }, {
+    id: "dreamina-seedance-2.0-fast",
     label: "Dreamina Seedance 2.0 Fast",
     type: "video",
-    mode: ["text", "singleImage", ["imageReference:1", "videoReference:1", "audioReference:1"]],
+    mode: ["text", "singleImage", ["imageReference:9", "videoReference:1", "audioReference:1"]],
     audio: "optional",
-    durationResolutionMap: [{ duration: [5], resolution: ["720p", "1080p"], ratio: ["16:9"] }],
+    durationResolutionMap: [{ duration: [-1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], resolution: ["720p"], ratio: ["16:9"] }],
+  }, {
+    id: "dreamina-seedance-2.0-mini",
+    label: "Dreamina Seedance 2.0 Mini",
+    type: "video",
+    mode: ["text", "singleImage", ["imageReference:9", "videoReference:1", "audioReference:1"]],
+    audio: "optional",
+    durationResolutionMap: [{ duration: [-1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], resolution: ["720p"], ratio: ["16:9"] }],
+  }, {
+    id: "dreamina-seedance-2.5",
+    label: "Dreamina Seedance 2.5",
+    type: "video",
+    mode: ["text", "singleImage", ["imageReference:9", "videoReference:1", "audioReference:1"]],
+    audio: "optional",
+    durationResolutionMap: [{ duration: [-1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30], resolution: ["720p"], ratio: ["16:9"] }],
+  }, {
+    id: "dreamina-seedance-2.5-flash",
+    label: "Dreamina Seedance 2.5 Flash",
+    type: "video",
+    mode: ["text", "singleImage", ["imageReference:9", "videoReference:1", "audioReference:1"]],
+    audio: "optional",
+    durationResolutionMap: [{ duration: [-1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30], resolution: ["720p"], ratio: ["16:9"] }],
   }],
   async generateImage(request) {
     const apiKey = getApiKey(this);
@@ -248,31 +273,37 @@ export default {
   },
   async generateVideo(request) {
     getApiKey(this);
-    if (request.model !== "dreamina-seedance-2-0-fast-260128" || !request.prompt.trim()) throw new Error("请选择 Seedance 视频模型并填写提示词");
+    if (![
+      "dreamina-seedance-2.0",
+      "dreamina-seedance-2.0-fast",
+      "dreamina-seedance-2.0-mini",
+      "dreamina-seedance-2.5",
+      "dreamina-seedance-2.5-flash",
+      "dreamina-seedance-2-0-fast-260128",
+    ].includes(request.model) || !request.prompt.trim()) throw new Error("请选择 Seedance 视频模型并填写提示词");
     if (request.firstFrame || request.lastFrame) throw new Error("请通过参考图片模式传入素材，当前文档未定义首尾帧角色");
     const extra = request.other ?? {};
     if (extra.metadata !== undefined && (!extra.metadata || typeof extra.metadata !== "object" || Array.isArray(extra.metadata))) throw new Error("metadata 须为对象");
     const metadata = { ...(extra.metadata as Record<string, unknown> | undefined) };
     const duration = request.duration ?? metadata.duration ?? 5;
     if (typeof duration !== "number" || !Number.isInteger(duration) || (duration !== -1 && (duration < 1 || duration > 3600))) throw new Error("视频时长须为 -1 或 1 至 3600 的整数，实际支持范围以模型为准");
+    const ratio = request.ratio ?? metadata.ratio ?? metadata.aspect_ratio ?? "16:9";
+    metadata.duration = duration;
     metadata.resolution = request.resolution ?? metadata.resolution ?? "720p";
-    metadata.ratio = request.ratio ?? metadata.ratio ?? "16:9";
-    metadata.watermark = request.watermark ?? metadata.watermark ?? false;
-    if (request.generateAudio !== undefined) metadata.generate_audio = request.generateAudio;
+    metadata.ratio = ratio;
+    metadata.aspect_ratio = ratio;
+    delete metadata.watermark;
+    delete metadata.generate_audio;
     if (metadata.content !== undefined && !Array.isArray(metadata.content)) throw new Error("metadata.content 须为数组");
     const content = [...((metadata.content as unknown[] | undefined) ?? [])];
-    for (const [type, inputs] of [["audio", request.audios], ["video", request.videos]] as const) {
-      for (const input of inputs ?? []) content.push({ type: `${type}_url`, [`${type}_url`]: { url: mediaUrl(input, type) } });
-    }
-    const images = (request.images ?? []).map(image => mediaUrl(image, "image"));
-    if (content.length) {
-      content.push(...images.map(url => ({ type: "image_url", image_url: { url } })));
-      metadata.content = content;
-    }
+    for (const input of request.audios ?? []) content.push({ type: "audio_url", audio_url: { url: mediaUrl(input, "audio") } });
+    for (const input of request.videos ?? []) content.push({ type: "video_url", video_url: { url: mediaUrl(input, "video") }, role: "reference_video" });
+    if (content.length) metadata.content = content;
     const signal = AbortSignal.any([AbortSignal.timeout(120000), ...(this.signal ? [this.signal] : [])]);
     const result = await videoJson(this, "", signal, {
-      model: request.model, prompt: request.prompt, seconds: String(duration), metadata,
-      ...(!content.length && images.length ? { images } : {}),
+      model: request.model, prompt: request.prompt,
+      images: (request.images ?? []).map(image => mediaUrl(image, "image")),
+      metadata,
     });
     const taskId = result.task_id ?? result.id;
     if (typeof taskId !== "string" || !/^[a-zA-Z0-9_-]{1,256}$/.test(taskId)) throw new Error(`OpenCC 未返回有效视频任务 ID：${this.tool.errorMessage(result)}`);
