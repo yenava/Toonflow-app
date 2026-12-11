@@ -5,7 +5,7 @@ import type { CustomProvider } from "@/stores/settings";
 
 type BuiltinVendor = { id: string; name: string; description: string; updateTime: number; version?: string };
 function getApiopenccVendor(kind: "language" | "media"): BuiltinVendor {
-  return { id: "apiopencc", name: "OpenCC", description: "使用自己的 API Key 接入文本、图像和视频模型", updateTime: 0, version: kind === "media" ? "1.1.3" : "1.0.1" };
+  return { id: "apiopencc", name: "OpenCC", description: "使用自己的 API Key 接入文本、图像和视频模型", updateTime: 0, version: kind === "media" ? "1.1.9" : "1.0.1" };
 }
 export type BuiltinLanguageProvider = CustomProvider & {
   readme?: string;
